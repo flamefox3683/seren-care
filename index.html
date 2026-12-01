@@ -366,6 +366,74 @@
   }
   #toast.show{opacity:.95;transform:translate(-50%,0)}
 
+  /* ---------- memo to seren ---------- */
+  .memo{
+    margin:6px 0 16px;border:1px solid #D8EEE4;border-radius:18px;
+    background:linear-gradient(180deg,#FFFFFF 0%,#FBFEFC 100%);
+    box-shadow:0 1px 2px rgba(15,23,42,.04), 0 12px 26px -22px rgba(16,185,129,.6);
+    overflow:hidden;
+  }
+  .memo-head{
+    width:100%;display:flex;align-items:center;gap:10px;padding:12px 13px;
+    background:none;border:0;text-align:left;color:inherit;cursor:pointer;min-height:54px;
+  }
+  .memo-head:active{background:#F7FDFA}
+  .memo-ico{
+    width:32px;height:32px;border-radius:10px;flex:0 0 auto;display:grid;place-items:center;
+    font-size:15px;line-height:1;background:linear-gradient(140deg,var(--mint),var(--teal));
+    box-shadow:0 5px 12px rgba(16,185,129,.25);
+  }
+  .memo-htext{flex:1;min-width:0}
+  .memo-title{display:block;font-size:14px;font-weight:800;letter-spacing:-.2px;line-height:1.35}
+  .memo-sub{display:block;font-size:11.5px;color:var(--muted);margin-top:1px;line-height:1.4}
+  .memo-chev{flex:0 0 auto;color:#A8B6C2;font-size:11px;margin-top:1px;transition:transform .2s ease}
+  .memo.collapsed .memo-chev{transform:rotate(-90deg)}
+  .memo.collapsed .memo-body{display:none}
+  .memo-body{padding:0 13px 13px;border-top:1px solid #EDF6F1}
+  .memo-kinds{display:flex;gap:6px;margin:11px 0 0;flex-wrap:wrap}
+  .memo-kind{
+    flex:1 1 0;min-width:0;min-height:38px;padding:0 6px;border-radius:11px;
+    border:1px solid var(--line);background:#fff;color:var(--slate);
+    font-size:12px;font-weight:700;letter-spacing:-.3px;white-space:nowrap;cursor:pointer;
+    transition:background .15s,border-color .15s,color .15s,transform .1s,box-shadow .15s;
+  }
+  .memo-kind:hover{border-color:#BFE9D8;background:#F6FDFA;color:var(--mint-deep)}
+  .memo-kind:active{transform:scale(.98)}
+  .memo-kind.on{
+    background:linear-gradient(135deg,var(--mint),var(--teal));color:#fff;border-color:transparent;
+    box-shadow:0 4px 12px rgba(16,185,129,.22);
+  }
+  .memo-field{display:block;margin-top:9px}
+  .memo-lbl{display:block;font-size:11px;font-weight:800;color:var(--muted);letter-spacing:-.1px;margin:0 0 4px 2px}
+  #memoTitle,#memoText{
+    width:100%;border:1px solid var(--line);border-radius:12px;background:#fff;
+    font-family:inherit;font-size:14px;color:var(--ink);line-height:1.5;
+    outline:none;box-shadow:0 1px 2px rgba(15,23,42,.03);
+    transition:border-color .15s,box-shadow .15s;
+  }
+  #memoTitle{height:44px;padding:0 12px;appearance:none;-webkit-appearance:none}
+  #memoText{display:block;min-height:58px;padding:9px 12px;resize:vertical}
+  #memoTitle::placeholder,#memoText::placeholder{color:#9AA8B4}
+  #memoTitle:focus,#memoText:focus{border-color:var(--mint);box-shadow:0 0 0 3px rgba(16,185,129,.14)}
+  #memoTitle.bad{border-color:#F0A9A9;box-shadow:0 0 0 3px rgba(239,68,68,.12)}
+  .memo-hint{display:none;margin:7px 0 0 2px;font-size:11.5px;font-weight:700;color:var(--bad-tx)}
+  .memo-hint.show{display:block}
+  .memo-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:11px}
+  .memo-save{
+    flex:1 1 auto;min-height:46px;padding:0 16px;border:0;border-radius:12px;
+    background:linear-gradient(135deg,var(--mint),var(--teal));color:#fff;
+    font-size:14px;font-weight:800;letter-spacing:-.2px;cursor:pointer;
+    box-shadow:0 8px 18px rgba(16,185,129,.28);transition:transform .1s,box-shadow .15s;
+  }
+  .memo-save:hover{box-shadow:0 10px 22px rgba(16,185,129,.34)}
+  .memo-save:active{transform:scale(.99);box-shadow:0 4px 12px rgba(16,185,129,.22)}
+  .memo-link{
+    font-size:11.5px;font-weight:700;color:var(--mint-deep);text-decoration:none;
+    border-bottom:1px dashed #BFE9D8;padding-bottom:1px;white-space:nowrap;
+  }
+  .memo-link:hover{color:var(--mint)}
+  .memo-fine{margin:9px 0 0;font-size:11px;color:#94A3B8;line-height:1.55}
+
   /* 홈 화면 웹앱(전체화면)에서 상태바·홈 인디케이터에 가리지 않도록 */
   @supports (padding: env(safe-area-inset-top)){
     header{padding-top:calc(22px + env(safe-area-inset-top))}
@@ -397,7 +465,7 @@
     </div>
     <div class="ddayrow">
       <div class="dday" id="dday"><b>D-3</b> 제주 여행</div>
-      <div class="meta">기준 <b>2026-12-01 (화) 11:25</b></div>
+      <div class="meta">기준 <b>2026-12-01 (화) 12:00</b></div>
       <div class="meta" id="liveDate">오늘 <b>12월 1일 (화)</b></div>
     </div>
   </header>
@@ -478,6 +546,39 @@
       <button class="rchip" type="button" data-tab="miricanvas" data-goto="miricanvas"><b>3</b>🎨 미리캔버스</button>
       <button class="rchip" type="button" data-tab="blog" data-goto="blog"><b>4</b>📝 블로그·설문</button>
       <button class="rchip" type="button" data-tab="life" data-goto="life"><b>5</b>💚 생활·건강</button>
+    </div>
+  </section>
+
+  <!-- ================= MEMO TO SEREN ================= -->
+  <section class="memo" id="memo" aria-label="세렌에게 메모·일정 남기기">
+    <button class="memo-head" id="memoHead" type="button" aria-expanded="true" aria-controls="memoBody">
+      <span class="memo-ico" aria-hidden="true">📝</span>
+      <span class="memo-htext">
+        <span class="memo-title">세렌에게 메모·일정 남기기</span>
+        <span class="memo-sub">적어서 보내면 세렌이 확인해 캘린더·대시보드에 반영해요</span>
+      </span>
+      <span class="memo-chev" aria-hidden="true">▾</span>
+    </button>
+    <div class="memo-body" id="memoBody">
+      <div class="memo-kinds" role="group" aria-label="분류 선택">
+        <button class="memo-kind on" type="button" data-kind="일정 추가" data-emoji="📅" aria-pressed="true">📅 일정 추가</button>
+        <button class="memo-kind" type="button" data-kind="할 일/부탁" data-emoji="✅" aria-pressed="false">✅ 할 일/부탁</button>
+        <button class="memo-kind" type="button" data-kind="메모/변경" data-emoji="📝" aria-pressed="false">📝 메모/변경</button>
+      </div>
+      <label class="memo-field" for="memoTitle">
+        <span class="memo-lbl">제목</span>
+        <input id="memoTitle" type="text" maxlength="120" placeholder="예: 12/15 치과 예약" autocomplete="off" enterkeyhint="next">
+      </label>
+      <label class="memo-field" for="memoText">
+        <span class="memo-lbl">내용 / 날짜</span>
+        <textarea id="memoText" rows="2" maxlength="2000" placeholder="예: 오후 2시, 캘린더에 넣어줘"></textarea>
+      </label>
+      <p class="memo-hint" id="memoHint">제목을 먼저 적어주세요.</p>
+      <div class="memo-actions">
+        <button class="memo-save" id="memoSave" type="button">GitHub에 저장하기 →</button>
+        <a class="memo-link" id="memoInbox" href="https://github.com/flamefox3683/seren-inbox/issues" target="_blank" rel="noopener">내 메모함 열기</a>
+      </div>
+      <p class="memo-fine">비공개(Private) 저장소로 열려요. GitHub 화면에서 'Submit new issue'만 누르면 세렌이 확인해서 캘린더·대시보드에 반영해요.</p>
     </div>
   </section>
 
@@ -1363,7 +1464,7 @@
       <span class="progress-pill">체크리스트 <b id="totalCount">0/19</b> 완료</span>
     </div>
     <p class="fine">
-      <b>기준</b> 2026-12-01 (화) 11:25 KST · 세렌이 챙기고 있는 내용을 모아 정리했어요. 그 뒤에 바뀐 일정·수치는 다음 브리핑에서 알려드립니다.<br>
+      <b>기준</b> 2026-12-01 (화) 12:00 KST · 세렌이 챙기고 있는 내용을 모아 정리했어요. 그 뒤에 바뀐 일정·수치는 다음 브리핑에서 알려드립니다.<br>
       <b>개인정보</b> 집 주소·전화번호·이메일·계정·결제 정보는 이 파일에 담지 않았어요. 체크 표시는 이 브라우저에만 저장되고 밖으로 나가지 않습니다.
     </p>
   </footer>
@@ -1643,6 +1744,101 @@
   });
 
   applyFilter();
+
+  /* ---------- 📝 세렌에게 메모·일정 남기기 ---------- */
+  (function(){
+    var memo = document.getElementById("memo");
+    if (!memo) return;
+    var memoHead = document.getElementById("memoHead");
+    var mTitle   = document.getElementById("memoTitle");
+    var mText    = document.getElementById("memoText");
+    var mHint    = document.getElementById("memoHint");
+    var mSave    = document.getElementById("memoSave");
+    var kinds    = $$(".memo-kind", memo);
+    var cur      = kinds[0] || null;
+    var MEMO_KEY = "seren-care-memo-draft-v1";
+    var INBOX    = "https://github.com/flamefox3683/seren-inbox";
+
+    function memoStore(){
+      try {
+        localStorage.setItem(MEMO_KEY, JSON.stringify({
+          k: cur ? cur.getAttribute("data-kind") : "",
+          t: mTitle.value,
+          b: mText.value
+        }));
+      } catch(e){}
+    }
+
+    function memoRestore(){
+      var d = {};
+      try { d = JSON.parse(localStorage.getItem(MEMO_KEY) || "{}") || {}; } catch(e){ d = {}; }
+      if (d.t) mTitle.value = d.t;
+      if (d.b) mText.value = d.b;
+      if (d.k) {
+        kinds.forEach(function(b){
+          var on = (b.getAttribute("data-kind") === d.k);
+          b.classList.toggle("on", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+          if (on) cur = b;
+        });
+      }
+    }
+
+    if (memoHead) {
+      memoHead.addEventListener("click", function(){
+        var collapsed = memo.classList.toggle("collapsed");
+        memoHead.setAttribute("aria-expanded", collapsed ? "false" : "true");
+      });
+    }
+
+    kinds.forEach(function(b){
+      b.addEventListener("click", function(){
+        cur = b;
+        kinds.forEach(function(o){
+          var on = (o === b);
+          o.classList.toggle("on", on);
+          o.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        memoStore();
+      });
+    });
+
+    mTitle.addEventListener("input", function(){
+      if (this.value.trim()) { mHint.classList.remove("show"); this.classList.remove("bad"); }
+      memoStore();
+    });
+    mText.addEventListener("input", memoStore);
+    mTitle.addEventListener("keydown", function(ev){
+      if (ev.key === "Enter") { ev.preventDefault(); mText.focus(); }
+    });
+
+    function memoUrl(){
+      var t = (mTitle.value || "").trim();
+      var b = (mText.value || "").trim();
+      var kind  = cur ? (cur.getAttribute("data-kind") || "") : "";
+      var emoji = cur ? (cur.getAttribute("data-emoji") || "") : "";
+      var body  = "분류: " + (emoji ? emoji + " " : "") + kind;
+      if (b) body += "\n\n" + b;
+      return INBOX + "/issues/new?title=" + encodeURIComponent(t) + "&body=" + encodeURIComponent(body);
+    }
+
+    mSave.addEventListener("click", function(){
+      if (!(mTitle.value || "").trim()) {
+        mHint.classList.add("show");
+        mTitle.classList.add("bad");
+        mTitle.focus();
+        toast("제목을 먼저 적어주세요");
+        return;
+      }
+      mHint.classList.remove("show");
+      mTitle.classList.remove("bad");
+      memoStore();
+      window.open(memoUrl(), "_blank", "noopener");
+      toast("새 창에서 'Submit new issue'만 누르면 저장돼요");
+    });
+
+    memoRestore();
+  })();
 })();
 </script>
 </body>
