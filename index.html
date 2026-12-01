@@ -321,6 +321,8 @@
   .room .hot:hover .gl,.room .hot:focus-visible .gl,.room .hot.tap .gl,
   .room .char:hover .gl,.room .char:focus-visible .gl,.room .char.tap .gl{opacity:1}
   .room .hot:active .gl,.room .char:active .gl{opacity:1}
+  .room .nums{pointer-events:none}
+  .room .nums text{font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard',sans-serif;font-weight:700;letter-spacing:0}
   .roomchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
   .rchip{
     display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:0 11px 0 6px;
@@ -419,6 +421,7 @@
           <radialGradient id="wSky"><stop offset="0" stop-color="#A9D6FF" stop-opacity=".46"/><stop offset=".52" stop-color="#A9D6FF" stop-opacity=".22"/><stop offset="1" stop-color="#A9D6FF" stop-opacity="0"/></radialGradient>
           <radialGradient id="wSage"><stop offset="0" stop-color="#A8DFAF" stop-opacity=".50"/><stop offset=".52" stop-color="#A8DFAF" stop-opacity=".23"/><stop offset="1" stop-color="#A8DFAF" stop-opacity="0"/></radialGradient>
           <radialGradient id="wLilac"><stop offset="0" stop-color="#CDBDF6" stop-opacity=".46"/><stop offset=".52" stop-color="#CDBDF6" stop-opacity=".22"/><stop offset="1" stop-color="#CDBDF6" stop-opacity="0"/></radialGradient>
+          <filter id="numSh" x="-70%" y="-70%" width="240%" height="240%"><feDropShadow dx="0" dy="1.1" stdDeviation="1.6" flood-color="#8A7A63" flood-opacity=".20"/></filter>
         </defs>
         <g class="hot" id="o-routine" data-tab="routine" data-goto="routine" tabindex="0" role="button" aria-label="벽걸이 달력 · 자동 루틴으로 이동">
           <ellipse class="gl" cx="192" cy="340" rx="112" ry="122" fill="url(#wMint)"/>
@@ -443,6 +446,13 @@
         <g class="char" id="serenChar" role="button" tabindex="0" aria-label="세렌 캐릭터 — 누르면 응원 메시지가 나와요">
           <ellipse class="gl" cx="436" cy="650" rx="68" ry="72" fill="url(#wLilac)"/>
           <ellipse class="hit" cx="436" cy="650" rx="68" ry="72"/>
+        </g>
+        <g class="nums" aria-hidden="true" pointer-events="none">
+          <g><circle cx="227" cy="262" r="21" fill="#EFFAF4" fill-opacity=".92" stroke="#FBF2E2" stroke-width="2.2" filter="url(#numSh)"/><text x="227" y="270" text-anchor="middle" font-size="22" fill="#2F7F67">1</text></g>
+          <g><circle cx="402" cy="338" r="21" fill="#EFFAF4" fill-opacity=".92" stroke="#FBF2E2" stroke-width="2.2" filter="url(#numSh)"/><text x="402" y="346" text-anchor="middle" font-size="22" fill="#2F7F67">2</text></g>
+          <g><circle cx="556" cy="280" r="21" fill="#EFFAF4" fill-opacity=".92" stroke="#FBF2E2" stroke-width="2.2" filter="url(#numSh)"/><text x="556" y="288" text-anchor="middle" font-size="22" fill="#2F7F67">3</text></g>
+          <g><circle cx="795" cy="655" r="21" fill="#EFFAF4" fill-opacity=".92" stroke="#FBF2E2" stroke-width="2.2" filter="url(#numSh)"/><text x="795" y="663" text-anchor="middle" font-size="22" fill="#2F7F67">4</text></g>
+          <g><circle cx="190" cy="645" r="21" fill="#EFFAF4" fill-opacity=".92" stroke="#FBF2E2" stroke-width="2.2" filter="url(#numSh)"/><text x="190" y="653" text-anchor="middle" font-size="22" fill="#2F7F67">5</text></g>
         </g>
       </svg>
       </div>
