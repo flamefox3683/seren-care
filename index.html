@@ -1950,7 +1950,7 @@
       var gAll = gPre + sumPayer(added, "gamjja");
       var total = jAll + gAll;
       var half  = Math.round(total / 2);
-      var due   = gAll - half;
+      var due   = half - gAll;   // 양수면 감쟈가 모자라게 냄 → 감쟈 → 징셔
 
       document.getElementById("stTotal").innerHTML = won(total) + "<em>원</em>";
       document.getElementById("stHalf").innerHTML  = won(half)  + "<em>원</em>";
