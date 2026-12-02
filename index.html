@@ -312,6 +312,102 @@
   .fine{font-size:11.5px;color:#94A3B8;line-height:1.65;margin:12px 0 0}
   .fine b{color:var(--muted)}
 
+  /* ---------- jeju settlement ---------- */
+  .settle-sum{
+    margin:10px 0 14px;padding:12px 13px 11px;border-radius:15px;
+    background:
+      radial-gradient(120% 90% at 100% 0%, #EAFBF3 0%, rgba(234,251,243,0) 62%),
+      linear-gradient(180deg,#FCFEFD 0%, #F6FCF9 100%);
+    border:1px solid #D8EFE5;
+  }
+  .sgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .sgrid>div{background:#fff;border:1px solid #E8F3EE;border-radius:11px;padding:8px 10px;min-width:0}
+  .sgrid span{display:block;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:-.1px}
+  .sgrid b{display:block;font-size:16.5px;font-weight:800;letter-spacing:-.5px;color:var(--ink);margin-top:1px;white-space:nowrap}
+  .sgrid b em{font-style:normal;font-size:11.5px;font-weight:700;color:var(--muted);margin-left:1px}
+  .sdue{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    margin-top:9px;padding:9px 11px;border-radius:11px;
+    background:linear-gradient(135deg,#E4F8EF,#EAFBF5);border:1px solid #CDEEDF;
+  }
+  .sdue .dlbl{font-size:12.5px;font-weight:800;color:var(--mint-deep);letter-spacing:-.2px}
+  .sdue b{font-size:20px;font-weight:800;letter-spacing:-.6px;color:var(--mint-deep);white-space:nowrap}
+  .sdue b em{font-style:normal;font-size:12px;font-weight:700;margin-left:1px}
+  .sdue.zero{background:#F4F7F6;border-color:#E4EBE8}
+  .sdue.zero .dlbl,.sdue.zero b{color:var(--muted)}
+  .shint{margin:7px 1px 0;font-size:11.5px;color:var(--muted);line-height:1.5}
+
+  .sgroup{margin:12px 0 2px}
+  .sghead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 1px 2px}
+  .sgname{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:var(--ink);letter-spacing:-.2px}
+  .sgname i{
+    display:inline-grid;place-items:center;width:20px;height:20px;border-radius:7px;
+    font-style:normal;font-size:10.5px;font-weight:800;background:var(--mint-soft);color:var(--mint-deep);
+  }
+  .sgname.g i{background:#FDF3E2;color:#8A6A2F}
+  .sgamt{font-size:11.5px;color:var(--muted);white-space:nowrap}
+  .sgamt b{font-size:12.5px;font-weight:800;color:var(--ink);letter-spacing:-.2px}
+
+  .sitem{
+    display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 10px;align-items:center;
+    padding:8px 1px;border-bottom:1px dashed #EDF4F1;
+  }
+  .sitem:last-child{border-bottom:0}
+  .sitem .nm{font-size:13px;font-weight:700;color:var(--ink);line-height:1.45;letter-spacing:-.1px;min-width:0}
+  .sitem .nm small{display:block;font-size:11px;font-weight:500;color:var(--muted);margin-top:1px;line-height:1.4}
+  .sitem .amt{font-size:13px;font-weight:800;letter-spacing:-.3px;color:var(--ink);white-space:nowrap;text-align:right}
+  .sitem.add{grid-template-columns:minmax(0,1fr) auto 22px}
+  .payer{
+    display:inline-block;font-size:10px;font-weight:800;padding:1px 5px;border-radius:5px;
+    background:var(--mint-soft);color:var(--mint-deep);margin-left:5px;vertical-align:1px;letter-spacing:-.1px;
+  }
+  .payer.g{background:#FDF3E2;color:#8A6A2F}
+  .sdel{
+    width:22px;height:22px;border:0;border-radius:7px;background:#F4F7F6;color:#94A3B8;
+    font-size:11px;line-height:1;cursor:pointer;padding:0;
+  }
+  .sdel:active{background:#FDE8E8;color:var(--bad-tx)}
+  .cnt{font-size:10.5px;font-weight:700;color:var(--muted);margin-left:4px}
+  .sclear{
+    border:0;background:none;color:#94A3B8;font-size:11px;font-weight:700;cursor:pointer;
+    padding:4px 2px;text-decoration:underline;text-underline-offset:2px;
+  }
+  .sclear:active{color:var(--bad-tx)}
+  .sempty{
+    margin:8px 1px;padding:12px 10px;border:1px dashed #E1EDE7;border-radius:11px;
+    background:#FBFDFC;text-align:center;font-size:11.5px;color:var(--muted);line-height:1.5;
+  }
+  .sempty.hide{display:none}
+
+  .sform{margin:14px 0 4px;padding:11px 12px 12px;border:1px solid #E1F0E9;border-radius:14px;background:#FBFEFC}
+  .sflbl{font-size:11.5px;font-weight:800;color:var(--mint-deep);letter-spacing:-.1px;margin:0 0 7px 1px}
+  .frow{display:flex;gap:6px;margin-bottom:6px}
+  .frow.last{margin-bottom:0}
+  .sinput{
+    width:100%;height:42px;border:1px solid var(--line);border-radius:11px;background:#fff;
+    padding:0 12px;font-family:inherit;font-size:14px;color:var(--ink);outline:none;
+    box-shadow:0 1px 2px rgba(15,23,42,.03);transition:border-color .15s,box-shadow .15s;
+    appearance:none;-webkit-appearance:none;
+  }
+  .sinput::placeholder{color:#9AA8B4}
+  .sinput:focus{border-color:var(--mint);box-shadow:0 0 0 3px rgba(16,185,129,.14)}
+  .sinput.num{text-align:right;font-weight:800;letter-spacing:-.3px}
+  .seg{display:flex;gap:3px;padding:3px;border-radius:11px;background:#EDF4F1;flex:1 1 auto;min-width:0}
+  .seg button{
+    flex:1 1 0;min-width:0;min-height:34px;border:0;border-radius:9px;background:transparent;
+    font-size:12px;font-weight:800;color:var(--muted);cursor:pointer;letter-spacing:-.2px;
+    transition:background .15s,color .15s,box-shadow .15s;
+  }
+  .seg button.on{background:#fff;color:var(--mint-deep);box-shadow:0 1px 3px rgba(15,23,42,.10)}
+  .seg button.on[data-payer="gamjja"]{color:#8A6A2F}
+  .sadd{
+    flex:0 0 auto;min-height:40px;padding:0 16px;border:0;border-radius:11px;
+    background:linear-gradient(135deg,var(--mint),var(--teal));color:#fff;
+    font-size:13px;font-weight:800;letter-spacing:-.2px;cursor:pointer;
+    box-shadow:0 5px 12px rgba(16,185,129,.22);
+  }
+  .sadd:active{transform:scale(.97)}
+
   /* ---------- watercolor room ---------- */
   .room{
     position:relative;margin:8px 0 18px;padding:13px 11px 11px;
@@ -465,7 +561,7 @@
     </div>
     <div class="ddayrow">
       <div class="dday" id="dday"><b>D-2</b> 제주 여행</div>
-      <div class="meta">기준 <b>2026-12-02 (수) 08:00</b></div>
+      <div class="meta">기준 <b>2026-12-02 (수) 17:15</b></div>
       <div class="meta" id="liveDate">오늘 <b>12월 2일 (수)</b></div>
     </div>
   </header>
@@ -975,6 +1071,74 @@
       </div>
     </article>
 
+    <article class="card open" data-cat="jeju" id="settle">
+      <button class="card-head" type="button" aria-expanded="true">
+        <span class="ico" aria-hidden="true">🧾</span>
+        <span class="headtext">
+          <span class="card-title">사전 결제 정산표 — 5:5</span>
+          <span class="card-sub" id="settleSub">총 884,990원 · 1인 442,495원 · 감쟈 → 징셔 114,715원</span>
+        </span>
+        <span class="chev" aria-hidden="true">▾</span>
+      </button>
+      <div class="card-body">
+        <div class="settle-sum">
+          <div class="sgrid">
+            <div><span>총 결제</span><b id="stTotal">884,990<em>원</em></b></div>
+            <div><span>1인 부담 (5:5)</span><b id="stHalf">442,495<em>원</em></b></div>
+            <div><span>징셔 결제</span><b id="stJ">557,210<em>원</em></b></div>
+            <div><span>감쟈 결제</span><b id="stG">327,780<em>원</em></b></div>
+          </div>
+          <div class="sdue" id="stRow">
+            <span class="dlbl" id="stDir">감쟈 → 징셔</span>
+            <b id="stDue">114,715<em>원</em></b>
+          </div>
+          <p class="shint" id="stHint">승민 님이 징셔에게 114,715원 보내면 정산이 끝나요.</p>
+        </div>
+
+        <div class="sgroup">
+          <div class="sghead">
+            <span class="sgname"><i>징</i>징셔가 결제한 사전 예약</span>
+            <span class="sgamt"><b id="stJPre">557,210</b>원</span>
+          </div>
+          <div id="settleJ"></div>
+        </div>
+
+        <div class="sgroup">
+          <div class="sghead">
+            <span class="sgname g"><i>감</i>감쟈가 결제한 사전 예약</span>
+            <span class="sgamt"><b id="stGPre">327,780</b>원</span>
+          </div>
+          <div id="settleG"></div>
+        </div>
+
+        <div class="sform">
+          <div class="sflbl">여행 중 현지 지출 추가</div>
+          <div class="frow">
+            <input class="sinput" id="sName" type="text" placeholder="예: 흑돼지 저녁, 주유, 입장료" maxlength="24" autocomplete="off" aria-label="현지 지출 항목">
+          </div>
+          <div class="frow">
+            <input class="sinput num" id="sAmt" type="text" inputmode="numeric" placeholder="금액 (원)" maxlength="11" autocomplete="off" aria-label="현지 지출 금액">
+          </div>
+          <div class="frow last">
+            <div class="seg" role="group" aria-label="결제한 사람">
+              <button type="button" class="on" data-payer="jingseo" aria-pressed="true">징셔</button>
+              <button type="button" data-payer="gamjja" aria-pressed="false">감쟈</button>
+            </div>
+            <button type="button" class="sadd" id="sAdd">추가</button>
+          </div>
+        </div>
+
+        <div class="sghead" style="margin-top:13px">
+          <span class="sgname"><i>＋</i>현지 지출 <span class="cnt" id="stAddCount">0건</span></span>
+          <button type="button" class="sclear" id="sClear">비우기</button>
+        </div>
+        <div id="settleAdd"></div>
+        <p class="sempty" id="sEmpty">아직 적은 현지 지출이 없어요.<br>식비·입장료·주유비를 적으면 위 정산이 바로 바뀝니다.</p>
+
+        <p class="note">사전 결제는 예약 내역 그대로 금액만 넣었어요. 5:5로 나누고, 현지 지출은 결제한 사람에게 쌓여 <b>최종 송금액이 자동으로</b> 계산됩니다. 1원 단위로 반올림하고, 적은 내역은 이 브라우저에만 저장돼 밖으로 나가지 않아요.</p>
+      </div>
+    </article>
+
     <article class="card" data-cat="jeju">
       <button class="card-head" type="button" aria-expanded="false">
         <span class="ico" aria-hidden="true">🌦️</span>
@@ -1444,7 +1608,7 @@
       <span class="progress-pill">체크리스트 <b id="totalCount">0/11</b> 완료</span>
     </div>
     <p class="fine">
-      <b>기준</b> 2026-12-02 (수) 08:00 KST · 세렌이 챙기고 있는 내용을 모아 정리했어요. 그 뒤에 바뀐 일정·수치는 다음 브리핑에서 알려드립니다.<br>
+      <b>기준</b> 2026-12-02 (수) 17:15 KST · 세렌이 챙기고 있는 내용을 모아 정리했어요. 그 뒤에 바뀐 일정·수치는 다음 브리핑에서 알려드립니다.<br>
       <b>개인정보</b> 집 주소·전화번호·이메일·계정·결제 정보는 이 파일에 담지 않았어요. 체크 표시는 이 브라우저에만 저장되고 밖으로 나가지 않습니다.
     </p>
   </footer>
@@ -1724,6 +1888,181 @@
   });
 
   applyFilter();
+
+  /* ---------- 🧾 제주 사전 결제 정산표 ---------- */
+  (function(){
+    var root = document.getElementById("settle");
+    if (!root) return;
+
+    var KEY   = "seren-care-jeju-settle-v1";
+    var NAMES = { jingseo: "징셔", gamjja: "감쟈" };
+    var PRE = [
+      { name: "비행기 · 이스타항공 2인 왕복", sub: "1인 202,105원 · 예매번호 P3LJXY", amount: 404210, payer: "jingseo" },
+      { name: "1일차 숙소 · 마레보비치", sub: "12/4~5 · 애월 곽지해수욕장 앞", amount: 23000, payer: "jingseo" },
+      { name: "로코코스냅", sub: "12/5 15:50~17:00 · 그리스신화박물관", amount: 130000, payer: "jingseo" },
+      { name: "렌터카 · EV3 롱레인지", sub: "돌하르팡 · 12/4 14:30 ~ 12/6 18:00", amount: 138160, payer: "gamjja" },
+      { name: "2일차 숙소 · 트로피컬하이드어웨이", sub: "12/5~6 · 조식 포함", amount: 189620, payer: "gamjja" }
+    ];
+
+    var added = [];
+    try {
+      var saved = JSON.parse(localStorage.getItem(KEY) || "[]");
+      if (Object.prototype.toString.call(saved) === "[object Array]") {
+        added = saved.filter(function(x){
+          return x && x.name && typeof x.amount === "number" && x.amount > 0;
+        });
+      }
+    } catch(e){ added = []; }
+
+    function save(){ try { localStorage.setItem(KEY, JSON.stringify(added)); } catch(e){} }
+    function won(n){ return Number(n).toLocaleString("ko-KR"); }
+    function esc(s){
+      return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+        return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c];
+      });
+    }
+    function sumPayer(list, who){
+      var t = 0;
+      list.forEach(function(x){ if (x.payer === who) t += x.amount; });
+      return t;
+    }
+    function rowHtml(it, withDel, withBadge){
+      return '<div class="sitem' + (withDel ? " add" : "") + '">' +
+        '<span class="nm">' + esc(it.name) +
+          (withBadge ? '<span class="payer' + (it.payer === "gamjja" ? " g" : "") + '">' + NAMES[it.payer] + '</span>' : '') +
+          (it.sub ? '<small>' + esc(it.sub) + '</small>' : '') +
+        '</span>' +
+        '<span class="amt">' + won(it.amount) + '원</span>' +
+        (withDel ? '<button type="button" class="sdel" data-id="' + esc(it.id) + '" aria-label="' + esc(it.name) + ' 삭제">✕</button>' : '') +
+      '</div>';
+    }
+
+    var jWrap   = document.getElementById("settleJ");
+    var gWrap   = document.getElementById("settleG");
+    var addWrap = document.getElementById("settleAdd");
+    var emptyEl = document.getElementById("sEmpty");
+    var countEl = document.getElementById("stAddCount");
+    var subEl   = document.getElementById("settleSub");
+
+    function render(){
+      var jPre = sumPayer(PRE, "jingseo"), gPre = sumPayer(PRE, "gamjja");
+      var jAll = jPre + sumPayer(added, "jingseo");
+      var gAll = gPre + sumPayer(added, "gamjja");
+      var total = jAll + gAll;
+      var half  = Math.round(total / 2);
+      var due   = gAll - half;
+
+      document.getElementById("stTotal").innerHTML = won(total) + "<em>원</em>";
+      document.getElementById("stHalf").innerHTML  = won(half)  + "<em>원</em>";
+      document.getElementById("stJ").innerHTML     = won(jAll)  + "<em>원</em>";
+      document.getElementById("stG").innerHTML     = won(gAll)  + "<em>원</em>";
+      document.getElementById("stJPre").textContent = won(jPre);
+      document.getElementById("stGPre").textContent = won(gPre);
+
+      var row  = document.getElementById("stRow");
+      var dir  = document.getElementById("stDir");
+      var dueEl = document.getElementById("stDue");
+      var hint = document.getElementById("stHint");
+      if (due > 0) {
+        row.classList.remove("zero");
+        dir.textContent = "감쟈 → 징셔";
+        dueEl.innerHTML = won(due) + "<em>원</em>";
+        hint.textContent = "승민 님이 징셔에게 " + won(due) + "원 보내면 정산이 끝나요.";
+      } else if (due < 0) {
+        row.classList.remove("zero");
+        dir.textContent = "징셔 → 감쟈";
+        dueEl.innerHTML = won(-due) + "<em>원</em>";
+        hint.textContent = "징셔가 승민 님에게 " + won(-due) + "원 보내면 정산이 끝나요.";
+      } else {
+        row.classList.add("zero");
+        dir.textContent = "정산 완료";
+        dueEl.innerHTML = "0<em>원</em>";
+        hint.textContent = "두 사람이 낸 금액이 같아요. 주고받을 게 없습니다.";
+      }
+
+      if (subEl) {
+        subEl.textContent = "총 " + won(total) + "원 · 1인 " + won(half) + "원 · " +
+          (due > 0 ? "감쟈 → 징셔 " : due < 0 ? "징셔 → 감쟈 " : "정산 완료") +
+          (due !== 0 ? won(Math.abs(due)) + "원" : "");
+      }
+
+      jWrap.innerHTML = PRE.filter(function(x){ return x.payer === "jingseo"; })
+        .map(function(x){ return rowHtml(x, false, false); }).join("");
+      gWrap.innerHTML = PRE.filter(function(x){ return x.payer === "gamjja"; })
+        .map(function(x){ return rowHtml(x, false, false); }).join("");
+      addWrap.innerHTML = added.map(function(x){ return rowHtml(x, true, true); }).join("");
+      emptyEl.classList.toggle("hide", added.length > 0);
+      countEl.textContent = added.length + "건";
+    }
+
+    /* 결제자 선택 */
+    var payer = "jingseo";
+    var segBtns = $$(".seg button", root);
+    segBtns.forEach(function(b){
+      b.addEventListener("click", function(){
+        payer = b.getAttribute("data-payer");
+        segBtns.forEach(function(o){
+          var on = (o === b);
+          o.classList.toggle("on", on);
+          o.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+      });
+    });
+
+    var nameEl = document.getElementById("sName");
+    var amtEl  = document.getElementById("sAmt");
+
+    amtEl.addEventListener("input", function(){
+      var d = this.value.replace(/[^0-9]/g, "").slice(0, 9);
+      this.value = d ? Number(d).toLocaleString("ko-KR") : "";
+    });
+
+    function addExpense(){
+      var name = (nameEl.value || "").trim();
+      var amount = parseInt((amtEl.value || "").replace(/[^0-9]/g, ""), 10);
+      if (!name) { toast("무엇에 쓴 돈인지 먼저 적어주세요"); nameEl.focus(); return; }
+      if (!amount || amount <= 0) { toast("금액을 숫자로 적어주세요"); amtEl.focus(); return; }
+      added.push({
+        id: "e" + Date.now() + Math.floor(Math.random() * 1000),
+        name: name.slice(0, 24),
+        amount: amount,
+        payer: payer
+      });
+      save();
+      nameEl.value = "";
+      amtEl.value = "";
+      render();
+      nameEl.focus();
+      toast(NAMES[payer] + " 결제 " + won(amount) + "원을 더했어요");
+    }
+
+    document.getElementById("sAdd").addEventListener("click", addExpense);
+    nameEl.addEventListener("keydown", function(ev){
+      if (ev.key === "Enter") { ev.preventDefault(); amtEl.focus(); }
+    });
+    amtEl.addEventListener("keydown", function(ev){
+      if (ev.key === "Enter") { ev.preventDefault(); addExpense(); }
+    });
+
+    addWrap.addEventListener("click", function(ev){
+      var b = ev.target.closest ? ev.target.closest(".sdel") : null;
+      if (!b) return;
+      var id = b.getAttribute("data-id");
+      added = added.filter(function(x){ return x.id !== id; });
+      save(); render();
+      toast("현지 지출에서 지웠어요");
+    });
+
+    document.getElementById("sClear").addEventListener("click", function(){
+      if (!added.length) { toast("지울 현지 지출이 없어요"); return; }
+      if (!window.confirm("현지 지출 " + added.length + "건을 모두 지울까요?")) return;
+      added = [];
+      save(); render();
+      toast("현지 지출을 비웠어요");
+    });
+
+    render();
+  })();
 
   /* ---------- 📝 세렌에게 메모·일정 남기기 ---------- */
   (function(){
