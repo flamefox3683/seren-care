@@ -246,6 +246,8 @@
   .tl time{display:block;font-size:11.5px;font-weight:800;color:var(--mint-deep);letter-spacing:-.1px}
   .tl p{margin:1px 0 0;font-size:13px;color:var(--ink);line-height:1.55}
   .tl p small{display:block;font-size:11.5px;color:var(--muted);margin-top:1px}
+  .tl .row.past time,.tl .row.past p{color:var(--muted)}
+  .tl .row.past::before{background:#D6E6DF;box-shadow:0 0 0 3px #F4F8F6}
 
   /* month list (12월 전체 일정) */
   .mlist{list-style:none;margin:6px 0 2px;padding:0}
@@ -261,6 +263,8 @@
     background:#FDF3E2;color:#8A6A2F;margin-left:4px;letter-spacing:-.1px;
   }
   .mlist li .dim{color:var(--muted);font-size:11.5px}
+  .mlist li.now{background:#F2FBF7;box-shadow:inset 3px 0 0 var(--mint);padding-left:8px;border-radius:6px}
+  .mlist li.past span{color:var(--muted)}
 
   /* checklist */
   .checkgroup{margin-top:6px;border-top:1px solid #EDF4F1;padding-top:4px}
@@ -560,9 +564,9 @@
       </button>
     </div>
     <div class="ddayrow">
-      <div class="dday" id="dday"><b>D-Day</b> 제주 여행</div>
-      <div class="meta">기준 <b>2026년 12월 4일 (금) 11:00</b></div>
-      <div class="meta" id="liveDate">오늘 <b>12월 4일 (금)</b></div>
+      <div class="dday" id="dday"><b>제주 여행 2일차</b> Day 2</div>
+      <div class="meta">기준 <b>2026년 12월 5일 (토) 07:58</b></div>
+      <div class="meta" id="liveDate">오늘 <b>12월 5일 (토)</b></div>
     </div>
   </header>
 
@@ -689,8 +693,8 @@
     <button class="stat" type="button" data-goto="jeju" data-tab="jeju">
       <span class="go">›</span>
       <span class="lbl">제주 여행</span>
-      <span class="val">확정 11<em>건</em></span>
-      <span class="sub">D-Day · 12/4~6 · 오늘 13:15 출발(45분 지연)</span>
+      <span class="val">2일차<em> 제주</em></span>
+      <span class="sub">오늘 12:30 바다술상 → 16:00 스냅 → 19:10 큰돈가</span>
     </button>
     <button class="stat" type="button" data-goto="miricanvas" data-tab="miricanvas">
       <span class="go">›</span>
@@ -701,8 +705,8 @@
     <button class="stat" type="button" data-goto="blog" data-tab="blog">
       <span class="go">›</span>
       <span class="lbl">설문 응모</span>
-      <span class="val">103<em>건</em></span>
-      <span class="sub">당첨 0 · 오늘 15:00 확인</span>
+      <span class="val">111<em>건</em></span>
+      <span class="sub">당첨 0 · 다음 발표 12/7(월) 15:00</span>
     </button>
     <button class="stat" type="button" data-goto="blog" data-tab="blog">
       <span class="go">›</span>
@@ -724,7 +728,7 @@
       <div class="sico" aria-hidden="true">🔁</div>
       <div>
         <h2>이번 주 일정 &amp; 자동 루틴</h2>
-        <p>오늘부터 제주까지, 정해진 시간에 세렌이 확인하고 실행하는 일</p>
+        <p>제주 2일차 오늘부터, 정해진 시간에 세렌이 확인하고 실행하는 일</p>
       </div>
     </div>
 
@@ -732,35 +736,39 @@
       <button class="card-head" type="button" aria-expanded="false">
         <span class="ico" aria-hidden="true">🗓️</span>
         <span class="headtext">
-          <span class="card-title">이번 주 일정 — 12/4(금) ~ 12/6(일)</span>
-          <span class="card-sub">오늘 제주 출발 D-Day · 13:15 ZE261(45분 지연) · 15:30 귤따기 → 17:00 제주우대 식사</span>
+          <span class="card-title">이번 주 일정 — 12/5(토) ~ 12/11(금)</span>
+          <span class="card-sub">오늘 제주 2일차 · 12:30 바다술상 → 16:00 로코코스냅 → 19:10 큰돈가 · 12/6 18:35 귀가</span>
         </span>
         <span class="chev" aria-hidden="true">▾</span>
       </button>
       <div class="card-body">
         <div class="tl">
           <div class="row">
-            <time>12/4 (금) · 오늘</time>
-            <p><b>제주 여행 출발</b> — 13:15 ZE261 김포→제주(45분 지연) · 15:00~15:20 돌하르팡 렌터카 인수(EV3 롱레인지)<small>감쟈 비번이에요 · 예매번호 P3LJXY · 제주 14:25 도착</small></p>
+            <time>12/5 (토) · 오늘 · 제주 2일차</time>
+            <p><b>12:30~14:30 바다술상</b> 갈치조림 → 14:30~15:20 카페<small>한림 귀덕리 · 10:00 캐치테이블 대기 · 점심 라스트오더 14:00 · 마레보비치 체크아웃 13:00 마감</small></p>
           </div>
           <div class="row">
-            <p>15:30~16:30 <b>제주로운감귤밭 귤따기</b> → 17:00~18:10 <b>제주우대 노형본점</b> 식사<small>입장 마감 16:30 — 렌터카 인수 후 바로 이동, 식사는 그 뒤에</small></p>
+            <p>16:00~17:30 <b>로코코스냅</b> — 동백 → 바다 코스<small>그리스신화박물관(한림읍 광산로 942) 16:00 미팅 · 그 시간 이슬비 52~54% · 바람 33~34km/h</small></p>
           </div>
           <div class="row">
-            <p>18:30~19:00 <b>마레보비치호텔</b> 체크인(16:00부터 가능) → 19:30~20:30 <b>회 포장</b> 저녁<small>애월·곽지·한림에서 포장해 숙소에서</small></p>
+            <p>17:30~18:30 <b>중문면세점</b>(19:00 마감) → 19:10~20:30 <b>큰돈가 서쪽대표본점</b> → <b>트로피컬하이드어웨이 체크인</b><small>한림→중문 약 50분 · 체크인은 15:30부터지만 실제로는 저녁 뒤에 들어가요</small></p>
           </div>
           <div class="row">
             <p>10:00 · 14:00 · 18:00 <b>미리캔버스</b> 심사 확인 · 10:30 · 16:30 <b>크몽 승인 확인</b> 5건<small>심사 대기 20/20 만석 — 자리가 비면 바로 승인 요청</small></p>
           </div>
           <div class="row">
-            <p>11:30 <b>공공기관 설문 응모</b> · 15:00 <b>설문 당첨 확인</b><small>누적 103건·지금까지 당첨 0건 · 저녁 식후 엽산 한 알</small></p>
+            <p>11:30 <b>공공기관 설문 응모</b> · 저녁 식후 <b>엽산</b> 한 알<small>누적 111건·당첨 0건 · 다음 발표 확인 12/7(월) 15:00</small></p>
           </div>
           <div class="row">
-            <time>12/5 (토) ~ 12/6 (일)</time>
-            <p><b>제주 2~3일차</b> — 12/5 12:30 바다술상 → 카페 → 16:00~17:30 로코코스냅(동백→바다) → 중문면세점 → 19:10 큰돈가 → 트로피컬하이드어웨이<small>12/6 11:00 체크아웃 → 13:00~14:50 아쿠아플라넷 → 16:20 공항 식사·주유 → 17:30~18:00 렌터카 반납 → 18:35 ZE220</small></p>
+            <time>12/6 (일) · 제주 3일차</time>
+            <p>11:00 <b>체크아웃</b> → 13:00~14:50 <b>아쿠아플라넷 제주</b> → 16:20~17:30 공항 근처 식사·주유 → 17:05~17:15 <b>렌터카 반납</b> → <b>18:35 ZE220</b><small>종일 비·이슬비 91~92% · 공항 출발 시간대 바람 4~6km/h로 무난</small></p>
+          </div>
+          <div class="row">
+            <time>12/7 (월) ~ 12/11 (금)</time>
+            <p><b>감쟈 주간 근무</b> 5일 (12/7·8·9·10·11) · 12/9(수) 외할머니 생신 &amp; 18:00 보컬수업<small>제주에서 돌아온 뒤 첫 주 — 평일 일정은 12/7 아침 브리핑에서 다시 정리해 드려요</small></p>
           </div>
         </div>
-        <p class="note">12/4 11:00 <b>ZE261 45분 지연</b> 안내에 맞춰 구글 캘린더와 이 보드의 1일차 시간을 다시 맞췄어요. 구글 캘린더에서 <b>12/4~12/11</b> 일정을 오늘 아침 확인했고, 제주 확정 일정(비행기·숙소·식당·스냅·면세점·아쿠아플라넷)은 그대로 들어 있고, 설문·미리캔버스·크몽 확인은 세렌이 정해진 시간에 자동으로 도는 일이에요.</p>
+        <p class="note">12/4 1일차(ZE261·렌터카 인수·귤따기·제주우대·마레보비치)는 지난 일정으로 넘겼어요. 오늘은 애월에서 남쪽으로 내려가는 동선이라 <b>13:00 마레보비치 체크아웃</b>만 놓치지 않으면 여유가 있어요. 제주 2일차 날씨는 애월·한림 비/이슬비(강수 89~91%)·낮 16~20℃라 우산보다 방수 아우터가 편합니다.</p>
       </div>
     </article>
 
@@ -775,15 +783,16 @@
       </button>
       <div class="card-body">
         <div class="status-line">
-          <span class="tag ok">✈️ 오늘 12/4~6 제주</span>
+          <span class="tag ok">✈️ 오늘 12/5 제주 2일차</span>
           <span class="tag">🎄 12/24~25 크리스마스</span>
-          <span class="tag wait">감쟈 비번 12/4·12/6·12/25 · 연차 12/5 · 지휴 12/13·24·28</span>
+          <span class="tag wait">감쟈 주간 12/7~11 · 비번 12/6·12/25 · 연차 12/5 · 지휴 12/13·24·28</span>
         </div>
         <ul class="mlist">
-          <li><b>12/3 (목)</b><span class="dim">전걸즈코스 · 감쟈 야간 (지난 일정)</span></li>
-          <li><b>12/4 (금)</b><span>제주 여행 출발 · 13:15 ZE261 · 17:00 제주우대 노형본점 식사<span class="who">감쟈 비번</span></span></li>
-          <li><b>12/5 (토)</b><span>제주 2일차 · 바다술상 → 카페 → 16:00~17:30 로코코스냅(동백→바다)<span class="who">감쟈 연차</span></span></li>
-          <li><b>12/6 (일)</b><span>제주 3일차 · 11:00 체크아웃 → 아쿠아플라넷 → 18:35 ZE220 귀가<span class="who">감쟈 비번</span></span></li>
+          <li class="past"><b>12/3 (목)</b><span class="dim">전걸즈코스 · 감쟈 야간 (지난 일정)</span></li>
+          <li class="past"><b>12/4 (금)</b><span class="dim">제주 1일차 · 13:15 ZE261 · 귤따기 · 제주우대 · 마레보비치 (지난 일정)</span></li>
+          <li class="now"><b>12/5 (토)</b><span><b>제주 2일차</b> · 12:30 바다술상 → 16:00~17:30 로코코스냅(동백→바다) → 중문면세점 → 19:10 큰돈가<span class="who">감쟈 연차</span></span></li>
+          <li><b>12/6 (일)</b><span>제주 3일차 · 11:00 체크아웃 → 아쿠아플라넷 → 17:05~17:15 렌터카 반납 → 18:35 ZE220 귀가<span class="who">감쟈 비번</span></span></li>
+          <li><b>12/7 (월)~12/11 (금)</b><span>감쟈 주간 근무 5일<span class="who">감쟈 주간</span></span></li>
           <li><b>12/9 (수)</b><span>보컬수업 18:00 · 외할머니 생신</span></li>
           <li><b>12/12 (토)</b><span>민쓰언니들</span></li>
           <li><b>12/13 (일)</b><span><span class="who">감쟈 지휴</span> 남편 쉬는 날</span></li>
@@ -797,7 +806,7 @@
           <li><b>12/28 (월)</b><span>사물함 관련<span class="who">감쟈 지휴</span></span></li>
           <li><b>12/30 (수)</b><span>보컬수업 18:00</span></li>
         </ul>
-        <p class="note">남편분은 연차·지휴·비번만 따로 표시했고, 평소 근무(야·비·주)는 넣지 않았어요. 12/3 야간과 12/4·12/6 비번은 이번에 새로 확인해 넣었어요. 보컬수업은 12/2·9·16·23·30 다섯 번이에요.</p>
+        <p class="note">남편분은 연차·지휴·비번·주간만 따로 표시했고, 평소 근무(야·비)는 넣지 않았어요. 이번 주는 12/7~11 닷새가 주간 근무고, 12/5 연차·12/6 비번으로 제주 일정이 맞았어요. 보컬수업은 12/2·9·16·23·30 다섯 번이에요.</p>
       </div>
     </article>
 
@@ -819,10 +828,10 @@
         </ul>
         <div class="status-line">
           <span class="tag ok">매일 07:56 자동 실행</span>
-          <span class="tag">제주 8~14℃ 맑음 · 강수 0%</span>
-          <span class="tag">미세먼지 좋음~보통</span>
+          <span class="tag">제주 애월 비/이슬비 · 16~20℃</span>
+          <span class="tag">미세먼지 애월 좋음</span>
         </div>
-        <p class="note">오늘 아침 07:56 브리핑은 정상 실행됐어요. 제주는 맑고 8~14℃·강수 0%라 야외 일정에 좋은 날이에요. 다음 실행은 12/5(토) 07:56이에요.</p>
+        <p class="note">오늘 브리핑에 담은 제주 날씨는 애월·한림 비/이슬비(강수 89~91%)·낮 16~20℃, 미세먼지는 애월 좋음(PM10 14 / PM2.5 11)·한림·대정 보통이에요. 다음 실행은 12/6(일) 07:56이고, 그때 공항 출발 시간대 날씨를 다시 확인해 드려요.</p>
       </div>
     </article>
 
@@ -838,10 +847,10 @@
       <div class="card-body">
         <p>심사 대기 한도(<b>계정당 20건</b>)가 비었는지 확인하고, 자리가 나면 '제출 예정' 35종을 우선순위대로 올려요.</p>
         <dl class="kv">
-          <dt>12/3 3회</dt><dd>10·14·18시 확인 — 승인·거부 변동 없이 <b>20/20 만석</b> 유지</dd>
+          <dt>12/4 3회</dt><dd>10·14·18시 확인 — 승인·거부 변동 없이 <b>20/20 만석</b> 유지</dd>
           <dt>12/2 결과</dt><dd>10시 승인 3건(누적 42) · 14시 15건 심사 → 승인 5·거부 10(누적 47)</dd>
           <dt>오늘 3회</dt><dd>10·14·18시 확인 예정 — 자리가 비면 바로 승인 요청</dd>
-          <dt>다음 회차</dt><dd>12/4(금) 14:00</dd>
+          <dt>다음 회차</dt><dd>12/5(토) 14:00</dd>
           <dt>자동 순서</dt><dd>보완 요소 20종 → 새 키워드 15종(봄·벚꽃 / 공지·세일 배지 / 카페·베이커리)</dd>
         </dl>
         <p class="note">한도가 꽉 차도 '제출 예정'에 미리 올려두는 건 가능하고, '승인 요청'만 막혀요. 그래서 35종을 쌓아두고 자리가 비는 대로 자동으로 넣습니다.</p>
@@ -853,7 +862,7 @@
         <span class="ico" aria-hidden="true">☕</span>
         <span class="headtext">
           <span class="card-title">공공기관 기프티콘 설문 자동 응모</span>
-          <span class="card-sub">매일 11:30 · 누적 103건 · 오늘 11:30 응모 예정</span>
+          <span class="card-sub">매일 11:30 · 누적 111건 · 오늘 11:30 응모</span>
         </span>
         <span class="chev" aria-hidden="true">▾</span>
       </button>
@@ -861,9 +870,9 @@
         <p>커피·상품권을 주는 공공기관 설문만 골라, 주관식도 2~3줄 성실하게 써서 대신 응모해요.</p>
         <p><b>거르는 것</b> — 로그인·본인인증 필수, AI 대리응답 금지 명시, SNS 구독·댓글 인증, 현장 방문 미션, 지역 주민 한정, 이용 경험을 지어내야 하는 설문.</p>
         <div class="status-line">
-          <span class="tag ok">12/3 4건 완료(#100~#103)</span>
-          <span class="tag">오늘 11:30 응모 예정</span>
-          <span class="tag">누적 103건 · 중복 기록 관리 중</span>
+          <span class="tag ok">12/4 8건 완료(#104~#111)</span>
+          <span class="tag">오늘 11:30 응모</span>
+          <span class="tag">누적 111건 · 중복 기록 관리 중</span>
         </div>
         <p class="note">응모할 때 이름·연락처 외에 자택 상세 주소나 주민번호는 넣지 않아요. 마케팅 수신 동의도 하지 않습니다.</p>
       </div>
@@ -881,10 +890,10 @@
       <div class="card-body">
         <p>발표일이 된 설문의 기관 공지에서 당첨자 명단을 열어 <b>이름(하*서)</b>과 <b>휴대폰 끝 4자리</b>를 대조해요. 당첨이 나오면 바로 알려드립니다.</p>
         <dl class="kv">
-          <dt>남은 회차</dt><dd>12/4·7·8·9·10·11·14·15·16·18·22·29 (15:00) + 12/31 (18:00)</dd>
-          <dt>오늘 확인</dt><dd>12/4(금) 15:00 — 12/3 미게시분과 12/4 발표분 명단 대조</dd>
+          <dt>남은 회차</dt><dd>12/7·8·9·10·11·14·15·16·18·22·29 (15:00) + 12/31 (18:00)</dd>
+          <dt>다음 확인</dt><dd>12/7(월) 15:00 — 12/4 이후 발표분 명단 대조</dd>
           <dt>지난 결과</dt><dd>12/3 7회차까지 <b>당첨 0건</b> · 명단 대조로 미당첨 확인</dd>
-          <dt>응모</dt><dd>12/4 11:30 새 설문 응모 예정 — 조건 맞는 것만 골라서</dd>
+          <dt>응모</dt><dd>오늘 11:30 새 설문 응모 — 조건 맞는 것만 골라서</dd>
         </dl>
         <p class="note">문자로만 보내는 곳은 제가 볼 수 없어요. 디지털집현전·KTV·화성시·부산시설공단·한국가스기술공사·공공디자인은 휴대폰 문자를 한 번 봐주세요.</p>
       </div>
@@ -903,9 +912,9 @@
         <p>제주공항·김포공항의 시간대별 바람과 12/5 스냅 시간(16:00~17:30) 강수 예보를 다시 확인해 드려요.</p>
         <ul>
           <li>바람이 세면 결항 가능성과 대체편 안내까지</li>
-          <li>12/5 비가 짙으면 로코코스냅에 12/4 오후로 조율 문의할 수 있게 정리</li>
+          <li>12/5 비가 짙으면 로코코스냅과 시간·코스를 조율할 수 있게 정리</li>
         </ul>
-        <p class="note">12/4 08:00 확인: 12/4 제주시 맑음 8~14℃·강수 0% / 12/5 스냅 시간대(16:00~17:30) 한림 이슬비 31~43%·강풍 39~42km/h — 우산보다 바람 대비 / 12/6 성산 비·이슬비 53~63%, 공항 시간대 41~43% — 결항 기준(약 46km/h) 아래예요.</p>
+        <p class="note">12/5 07:50 확인: 애월·한림 <b>비/이슬비(강수 89~91%)·낮 16~20℃</b> / 스냅 시간대(16:00~17:30) 한림 이슬비 52~54%·바람 33~34km/h(15시 36km/h) — 우산보다 방수 아우터·바람 대비 / 12/6 성산·공항 종일 비·이슬비 91~92%(19~21℃), 공항 출발 시간대(17~19시) 바람 4~6km/h — 결항 기준(약 46km/h)보다 훨씬 아래예요. 미세먼지는 애월 좋음(PM10 14 / PM2.5 11)·한림·대정 보통이에요.</p>
       </div>
     </article>
 
@@ -945,7 +954,7 @@
           <dt>확인 시간</dt><dd>매일 10:30 · 16:30</dd>
           <dt>반려되면</dt><dd>사유를 정리해 알려드리고, 고쳐서 다시 올릴지 함께 정해요</dd>
         </dl>
-        <p class="note">승인이 나면 판매가 바로 열려요. 5건 모두 결정이 나면 이 추적을 끝내도 될지 같이 여쭤볼게요.</p>
+        <p class="note">승인이 나면 판매가 바로 열려요. 12/4 16:30 확인에서도 변동이 없었고, 5건 모두 결정이 나면 이 추적을 마쳐도 될지 같이 여쭤볼게요.</p>
       </div>
     </article>
 
@@ -971,7 +980,7 @@
       <div class="sico" aria-hidden="true">🏝️</div>
       <div>
         <h2>12/4~6 제주 여행 보드</h2>
-        <p>D-Day · 오늘 13:15 출발(45분 지연) · 남은 건 스냅 헤메와 카발란 · 12/5 스냅은 16:00~17:30 동백→바다 코스</p>
+        <p>2일차 · 12:30 바다술상 → 16:00~17:30 스냅(동백→바다) → 중문면세점 → 19:10 큰돈가 · 12/6 18:35 ZE220</p>
       </div>
     </div>
 
@@ -980,17 +989,17 @@
         <span class="ico" aria-hidden="true">✈️</span>
         <span class="headtext">
           <span class="card-title">항공권 확정 — 이스타항공 왕복</span>
-          <span class="card-sub">예매번호 P3LJXY · 12/4 13:15(45분 지연) / 12/6 18:35</span>
+          <span class="card-sub">예매번호 P3LJXY · 12/4 ZE261 도착 완료 / 12/6 18:35 ZE220</span>
         </span>
         <span class="chev" aria-hidden="true">▾</span>
       </button>
       <div class="card-body">
         <dl class="kv">
-          <dt>가는 편</dt><dd>12/4(금) <b>13:15</b> 김포 → <b>14:25</b> 제주 · <b>ZE261</b> <span class="dim">(기존 12:30 → 45분 지연)</span></dd>
+          <dt>가는 편</dt><dd>12/4(금) 13:15 김포 → 14:25 제주 · <b>ZE261</b> <span class="dim">(45분 지연 운항해 도착했어요)</span></dd>
           <dt>오는 편</dt><dd>12/6(일) 18:35 제주 → 19:50 김포 · <b>ZE220</b></dd>
-          <dt>수속</dt><dd>수하물 위탁 11:00 오픈 유지 · 탑승 시각은 새 출발(13:15) 기준으로 공항 안내를 확인</dd>
+          <dt>수속</dt><dd>모바일 체크인 18:00 · 위탁수하물·보안검색 <b>18:05 마감</b> · 면세품은 보안검색 후 9번 탑승구 맞은편 인도장</dd>
         </dl>
-        <p><b>12/4 공항 가는 길</b> — 중계역에서 7호선 → 고속터미널 9호선 급행으로 1시간 20분쯤 걸려요(09:24 출발 10:50 도착, 10:29 출발 11:50 도착). 국내선 청사까지 도보 5~7분이고, 45분 지연으로 11:50 도착해도 위탁·보안검색에 여유가 있어요.</p>
+        <p><b>12/6 공항 가는 길</b> —렌터카 업체에 <b>17:05~17:15</b> 도착하면 반납 점검과 셔틀에 20~35분 걸려 17:35쯤 청사에 닿아요. 기내 수하물로만 가고 미리 체크인해 두면 넉넉하고, 부칠 짐이 있으면 18:05 전에 카운터에 있어야 해요.</p>
         <p class="note warn">렌터카 운전 때문에 <b>실물 운전면허증</b>을 꼭 챙겨주세요. 모바일 신분증은 정부24·PASS 같은 공식 앱 화면만 인정되고 캡처본은 안 됩니다.</p>
       </div>
     </article>
@@ -1000,17 +1009,17 @@
         <span class="ico" aria-hidden="true">🛏️</span>
         <span class="headtext">
           <span class="card-title">숙소 확정 — 1일차 마레보비치 · 2일차 트로피컬하이드어웨이</span>
-          <span class="card-sub">16:00~13:00 / 15:00~11:00 · 둘째 날은 늦은 체크인 · 3일차는 조식 후 11:00 체크아웃</span>
+          <span class="card-sub">마레보비치 오늘 13:00 체크아웃 · 트로피컬하이드어웨이 15:30~ / 11:00</span>
         </span>
         <span class="chev" aria-hidden="true">▾</span>
       </button>
       <div class="card-body">
         <dl class="kv">
-          <dt>12/4~5</dt><dd><b>마레보비치호텔</b> · 애월 곽지해수욕장 앞<br>체크인 16:00부터 가능 · 실제 체크인 18:30 → 12/5 13:00 체크아웃(12시 출발)</dd>
-          <dt>12/5~6</dt><dd><b>트로피컬하이드어웨이</b> · 대정 사계·송악산 부근<br>15:00~ 체크인, 19:10 도착 예정 → 12/6 조식 후 11:00 체크아웃</dd>
+          <dt>12/4~5</dt><dd><b>마레보비치호텔</b> · 애월 곽지해수욕장 앞<br><b>오늘 13:00 체크아웃 마감</b>(12:00 출발) — 나가기 전에 짐을 차에 실어두기</dd>
+          <dt>12/5~6</dt><dd><b>트로피컬하이드어웨이</b> · 대정 사계·송악산 부근<br>15:30~ 체크인 · 저녁 19:10쯤 도착 예정 → 12/6 조식 후 11:00 체크아웃</dd>
         </dl>
         <p>애월 → 대정이라 서쪽에서 남쪽으로 내려가는 동선이에요. 두 숙소 모두 구글 캘린더에 등록해 뒀습니다.</p>
-        <p class="note">12/5는 중문면세점까지 보고 19:10쯤 도착해요. 늦은 체크인이라 숙소에 미리 연락해 두면 좋습니다.</p>
+        <p class="note">오늘은 중문면세점까지 보고 19:10쯤 도착해요. 체크인은 15:30부터지만 실제로는 저녁 식사 뒤라, 프런트에 늦은 체크인이라고 미리 알려두면 좋아요.</p>
       </div>
     </article>
 
@@ -1019,17 +1028,17 @@
         <span class="ico" aria-hidden="true">🚗</span>
         <span class="headtext">
           <span class="card-title">렌터카 · 스냅 확정</span>
-          <span class="card-sub">돌하르팡 EV3 롱레인지 · 12/4 15:00 인수 ~ 12/6 18:00 반납</span>
+          <span class="card-sub">돌하르팡 EV3 롱레인지 · 12/6 18:00 반납 · 오늘 16:00 로코코스냅</span>
         </span>
         <span class="chev" aria-hidden="true">▾</span>
       </button>
       <div class="card-body">
         <dl class="kv">
-          <dt>렌터카</dt><dd><b>돌하르팡 렌터카 · EV3 롱레인지</b><br>12/4(금) 15:00 인수 → 12/6(일) 18:00 반납 (예약 완료 · 11/30 확인)</dd>
-          <dt>스냅</dt><dd><b>로코코스냅</b> 12/5(토) <b>16:00~17:30</b> · 동백 → 바다 코스<br>그리스신화박물관(한림읍 광산로 942) · 16:00 미팅</dd>
+          <dt>렌터카</dt><dd><b>돌하르팡 렌터카 · EV3 롱레인지</b><br>12/4 인수 → 12/6(일) 18:00 반납 · 12/6에는 17:05~17:15 업체 도착 목표</dd>
+          <dt>스냅</dt><dd><b>로코코스냅</b> 오늘(12/5) <b>16:00~17:30</b> · 동백 → 바다 코스<br>그리스신화박물관(한림읍 광산로 942) · 16:00 미팅 · 이슬비 52~54% · 바람 33~34km/h</dd>
           <dt>우천 규정</dt><dd>폭우·강풍 시 100% 환불 또는 여행 기간 내 날짜 변경 가능</dd>
         </dl>
-        <p class="note">헤어·메이크업 샵과 의상은 아직 미정이에요. 온유메이크업 같은 제휴 헤메를 쓸지, 직접 준비할지 정하시면 동선까지 맞춰볼게요.</p>
+        <p class="note">헤어·메이크업은 아직 방식·업체를 정하지 않았어요(제휴 헤메샵 또는 직접 준비). 바람이 세면 머리·치마 라인이 흐트러지기 쉬우니 촬영 전에 한 번 여춰보시고, 우산보다 방수 아우터가 편해요.</p>
       </div>
     </article>
 
@@ -1038,40 +1047,27 @@
         <span class="ico" aria-hidden="true">🗓️</span>
         <span class="headtext">
           <span class="card-title">2박 3일 확정 일정표</span>
-          <span class="card-sub">12/4 맑음 8~14℃ · 12/5 이슬비·강풍 39~42km/h · 12/6 비·이슬비 53~63%</span>
+          <span class="card-sub">오늘 12/5 이슬비 89~91%·낮 16~20℃ · 12/6 비·이슬비 91~92%·19~21℃</span>
         </span>
         <span class="chev" aria-hidden="true">▾</span>
       </button>
       <div class="card-body">
         <div class="tl">
           <div class="row">
-            <time>12/4 (금) · 맑음 · 1일차</time>
-            <p>중계역 → 김포공항(7호선→9호선 급행 약 1시간 20분) → <b>13:15 ZE261</b>(45분 지연) → <b>14:25 제주 도착</b><small>14:35~15:00 셔틀 이동 · 15:00~15:20 돌하르팡 렌터카 인수(EV3)</small></p>
+            <time>12/5 (토) · 오늘 · 이슬비 · 2일차</time>
+            <p>12:00 <b>마레보비치 체크아웃</b>(13:00 마감) → 12:30~14:30 <b>바다술상 갈치조림</b><small>한림 귀덕리 · 10:00 캐치테이블 대기 · 점심 라스트오더 14:00 · 짐은 나가기 전에 차에</small></p>
           </div>
           <div class="row">
-            <p>15:30~16:30 <b>제주로운감귤밭 귤따기</b> — 렌터카 인수 후 바로 이동<small>제주시 해안동 2463(내비에 지번 입력) · 입장 마감 16:30 · 우대갈비보다 먼저 다녀와요</small></p>
+            <p>14:30~15:20 <b>카페</b>에서 잠깐 쉬기<small>16:00 스냅 미팅 · 한림·금능 쪽이면 촬영 장소까지 10~15분 (어디로 할지는 아직 미정)</small></p>
           </div>
           <div class="row">
-            <p>17:00~18:10 <b>제주우대 노형본점</b> — 짚불 우대갈비<small>노연로 39 1층 · 12:00~23:00 브레이크타임 없음 · 귤밭에서 차 약 17분</small></p>
-          </div>
-          <div class="row">
-            <p>18:30~19:00 <b>마레보비치 체크인</b>(16:00부터 가능) → 19:30~20:30 <b>회 포장</b> 저녁<small>애월·곽지·한림에서 포장해 숙소에서</small></p>
-          </div>
-          <div class="row">
-            <time>12/5 (토) · 이슬비 · 2일차</time>
-            <p>12:00 <b>마레보비치 체크아웃</b> → 12:30~14:30 <b>바다술상 갈치조림</b><small>한림 귀덕리 · 10:00 캐치테이블 대기 · 점심 라스트오더 14:00</small></p>
-          </div>
-          <div class="row">
-            <p>14:30~15:40 <b>카페</b>에서 잠깐 쉬기<small>16:00 스냅 미팅 · 한림·금능 쪽이면 촬영 장소까지 10~15분 (어디로 할지는 아직 미정)</small></p>
-          </div>
-          <div class="row">
-            <p>16:00~17:30 <b>로코코스냅</b> 촬영 — <b>동백 → 바다 코스</b><small>그리스신화박물관(한림읍 광산로 942) · 16:00 미팅 · 로웰 님 확정 시간</small></p>
+            <p>16:00~17:30 <b>로코코스냅</b> 촬영 — <b>동백 → 바다 코스</b><small>그리스신화박물관(한림읍 광산로 942) · 16:00 미팅 · 그 시간 이슬비 52~54%·바람 33~34km/h</small></p>
           </div>
           <div class="row">
             <p>17:30 촬영 종료 → 17:30~18:30 <b>중문면세점</b> → 19:10 <b>큰돈가</b> 저녁 → <b>트로피컬하이드어웨이 체크인</b><small>한림→중문 약 50분 · 면세점 19:00 마감이라 살 것만 정해 가기 · 큰돈가는 숙소 도보 1~2분</small></p>
           </div>
           <div class="row">
-            <time>12/6 (일) · 이슬비 · 3일차</time>
+            <time>12/6 (일) · 비·이슬비 · 3일차</time>
             <p>숙소에서 <b>조식</b> → 11:00 <b>트로피컬하이드어웨이 체크아웃</b><small>레이트 체크아웃은 쓰지 않고 11시에 나옴 · 짐은 미리 차에 실어두기</small></p>
           </div>
           <div class="row">
@@ -1084,10 +1080,17 @@
             <p>14:50~16:20 <b>제주공항 근처로 이동</b><small>아쿠아플라넷 → 공항 약 1시간 28분(47km)</small></p>
           </div>
           <div class="row">
-            <p>16:20~17:30 <b>공항 근처 식사 &amp; 주유</b><small>중문면세점에서 산 물품 <b>공항 인도장 수령</b>도 이때 같이</small></p>
+            <p>16:20~17:00 <b>공항 근처 식사 &amp; 주유</b><small>중문면세점에서 산 물품 <b>공항 인도장 수령</b>도 이때 같이</small></p>
           </div>
           <div class="row">
-            <p>17:30~18:00 <b>렌터카 반납</b> → 18:35 <b>ZE220</b><small>돌하르팡 EV3 롱레인지 · 반납 18:00까지 · 셔틀로 청사 이동 · 19:50 김포 도착</small></p>
+            <p>17:05~17:15 <b>렌터카 반납</b> → 17:35 공항 청사 → 18:35 <b>ZE220</b><small>돌하르팡 EV3 · 반납 18:00 마감 · 셔틀 20~35분 · 19:50 김포 도착</small></p>
+          </div>
+          <div class="row past">
+            <time>12/4 (금) · 맑음 · 1일차 (지난 일정)</time>
+            <p>중계역 → 김포공항 → 13:15 <b>ZE261</b>(45분 지연) → 14:25 제주 도착 → 15:00 돌하르팡 렌터카 인수(EV3)<small>1일차 — 지난 일정</small></p>
+          </div>
+          <div class="row past">
+            <p>15:30~16:30 <b>제주로운감귤밭 귤따기</b> → 17:00 <b>제주우대 노형본점</b> → 18:30 <b>마레보비치 체크인</b> → 19:30 회 포장<small>1일차 — 지난 일정</small></p>
           </div>
         </div>
         <p class="note">구글 캘린더에도 비행기·숙소·식당·카페·스냅·면세점·아쿠아플라넷·렌터카 인수와 반납이 같은 시간으로 들어가 있어요. 여기 적힌 이동 시간대(11:00~13:00, 14:50~16:20)는 대시보드에서만 보여드려요.</p>
@@ -1167,15 +1170,16 @@
         <span class="ico" aria-hidden="true">🌦️</span>
         <span class="headtext">
           <span class="card-title">날씨 요약 &amp; 결항 대비</span>
-          <span class="card-sub">12/4 08:00 확인 기준 (Apple Weather)</span>
+          <span class="card-sub">12/5 07:50 확인 기준 (Apple Weather · AirKorea)</span>
         </span>
         <span class="chev" aria-hidden="true">▾</span>
       </button>
       <div class="card-body">
         <dl class="kv">
-          <dt>12/4</dt><dd>맑음 · 8~14℃ · 강수 0% · 바람 4~6km/h · 미세먼지 좋음~보통 → <b>야외 일정에 가장 좋은 날</b></dd>
-          <dt>12/5</dt><dd>이슬비 31~43% · 스냅 시간대(16:00~17:30) 한림 강풍 39~42km/h → <b>스냅 강풍 조율 필요 · 실내 중심</b></dd>
-          <dt>12/6</dt><dd>성산 비·이슬비 53~63% · 공항 시간대 이슬비 41~43% · 바람 14~19km/h → <b>ZE220 운항에 무리 없음</b></dd>
+          <dt>12/5 (오늘)</dt><dd>애월·한림 비·이슬비 · 강수 89~91% · 낮 16~20℃ · 스냅 시간대 이슬비 52~54% · 바람 33~34km/h(15시 36km/h) → <b>실내 위주로, 스냅은 방수 아우터·바람 대비</b></dd>
+          <dt>12/6</dt><dd>성산·공항 종일 비·이슬비 91~92% · 19~21℃ · 공항 시간대(17~19시) 바람 4~6km/h → <b>ZE220 운항에 무리 없음</b></dd>
+          <dt>미세먼지</dt><dd>애월 좋음 (PM10 14 · PM2.5 11) · 한림·대정 보통</dd>
+          <dt>12/4 (지난 일정)</dt><dd>맑음 · 8~14℃ · 강수 0% · 바람 4~6km/h</dd>
         </dl>
         <p><b>혹시 결항되면</b> — 항공사가 결항을 확정하기 전에 직접 취소하면 수수료가 붙어요. 확정 뒤에 무료 대체편 변경이나 미사용 구간 전액 환불을 신청하는 게 좋습니다. 기상 결항은 숙박·식비 지원이 없고, '결항확인서'를 받아두면 숙소 취소나 증빙에 써요.</p>
       </div>
@@ -1186,7 +1190,7 @@
         <span class="ico" aria-hidden="true">🍊</span>
         <span class="headtext">
           <span class="card-title">귤따기 확정 — 제주로운감귤밭</span>
-          <span class="card-sub">12/4 15:30~16:30 · 입장 마감 16:30 · 제주시 해안동 2463</span>
+          <span class="card-sub">12/4 지난 일정 · 15:30~16:30 · 제주시 해안동 2463</span>
         </span>
         <span class="chev" aria-hidden="true">▾</span>
       </button>
@@ -1196,7 +1200,7 @@
           <dt>위치</dt><dd>제주시 해안동 2463 (내비에 지번 입력) · 렌터카 인수 후 바로 이동 · 마레보비치까지 차 약 35분(17.6km)</dd>
           <dt>동선</dt><dd>15:20 렌터카 인수 → 15:30~16:30 귤따기 → 17:00 제주우대 식사(차 약 17분) → 18:30 마레보비치 체크인</dd>
         </dl>
-        <p class="note">1일차 제주가 맑음·강수 0%(8~14℃)라 야외 귤따기로 잡았어요. 입장 마감 16:30·운영 마감 17:00이라 식사보다 먼저 들르는 순서로 바꿨어요.</p>
+        <p class="note">1일차로 잡았던 일정이라 오늘은 가지 않아요. 다음에 또 갈 때 쓸모 있을 지번(해안동 2463)과 입장 마감 16:30은 그대로 남겨둡니다.</p>
       </div>
     </article>
 
@@ -1205,19 +1209,18 @@
         <span class="ico" aria-hidden="true">🍽️</span>
         <span class="headtext">
           <span class="card-title">식당 확정 — 제주우대 · 바다술상 · 큰돈가</span>
-          <span class="card-sub">1일차 우대갈비·회 포장 · 2일차 갈치조림·흑돼지</span>
+          <span class="card-sub">오늘 갈치조림·흑돼지 · 1일차 우대갈비·회 포장은 지난 일정</span>
         </span>
         <span class="chev" aria-hidden="true">▾</span>
       </button>
       <div class="card-body">
         <dl class="kv">
-          <dt>12/4 저녁</dt><dd><b>제주우대 노형본점</b> — 17:00 · 짚불 우대갈비 · 브레이크타임 없어 12:00~23:00 아무 때나</dd>
-          <dt>12/4 밤</dt><dd><b>회 포장</b> — 19:30 · 애월·곽지·한림에서 포장해 숙소에서</dd>
-          <dt>12/5 점심</dt><dd><b>바다술상</b> — 12:30 · 한림 귀덕리 갈치조림 · 당일 10:00 캐치테이블 대기 · 라스트오더 14:00</dd>
-          <dt>12/5 저녁</dt><dd><b>큰돈가 서쪽대표본점</b> — 19:10 · 숙소 도보 1~2분 · 17:00~22:00</dd>
-          <dt>12/6</dt><dd><b>공항 근처 이른 저녁</b> — 16:20~17:30, 식사 후 주유·면세 인도장 수령·17:30 반납</dd>
+          <dt>오늘 12:30</dt><dd><b>바다술상</b> — 한림 귀덕리 갈치조림 · <b>10:00 캐치테이블 대기</b> · 점심 라스트오더 14:00 · 브레이크 15:00~17:00</dd>
+          <dt>오늘 19:10</dt><dd><b>큰돈가 서쪽대표본점</b> — 숙소 도보 1~2분 · 17:00~22:00 · 비 와도 젖을 일 없어요</dd>
+          <dt>12/6</dt><dd><b>공항 근처 이른 저녁</b> — 16:20~17:00, 식사 후 주유·면세 인도장 수령 → 17:05 렌터카 반납</dd>
+          <dt>12/4 (지난 일정)</dt><dd>제주우대 노형본점 17:00 짚불 우대갈비 · 회 포장 19:30</dd>
         </dl>
-        <p class="note">12/5는 비 예보라 숙소 바로 옆 큰돈가로 잡았어요. 바다술상은 10시에 캐치테이블로 미리 줄을 서두면 웨이팅이 줄어요.</p>
+        <p class="note">오늘은 비 예보라 저녁을 숙소 바로 옆 큰돈가로 잡았어요. 바다술상은 <b>오늘 10시에 캐치테이블로 미리 줄을 서두면</b> 웨이팅이 줄어요.</p>
       </div>
     </article>
 
@@ -1246,7 +1249,7 @@
         <span class="ico" aria-hidden="true">🥃</span>
         <span class="headtext">
           <span class="card-title">중문면세점 · 카발란</span>
-          <span class="card-sub">2일차 17:30~18:30 · 19시 마감 · 12월 기쁘다 빅쎄일(12/1~31)</span>
+          <span class="card-sub">오늘 17:30~18:30 · 19시 마감 · 12월 기쁘다 빅쎄일(12/1~31)</span>
         </span>
         <span class="chev" aria-hidden="true">▾</span>
       </button>
@@ -1257,7 +1260,7 @@
           <dt>수령</dt><dd>출발 당일 제주공항 국내선 보안검색 후 <b>9번 탑승구 앞 인도장</b></dd>
         </dl>
         <p>인기 솔리스트는 품절이 잦아 여행 전 온라인면세점에서 재고를 보는 게 좋아요. 두 분이 각자 명의로 1병씩 결제하면 400달러·2L 한도 안에서 넉넉합니다.</p>
-        <p class="note">12월 기쁘다 빅쎄일(12/1~31)이 진행 중이에요. 12/3 확인 결과 솔리스트 엑스버번은 온라인·매장 모두 품절이었고, 대체로 No.1 디스틸러스 리저브·포트 솔리스트가 남아 있어요.</p>
+        <p class="note">12월 기쁘다 빅쎄일(12/1~31)이 진행 중이에요. 12/3 확인 결과 사려던 <b>카발란 버번(솔리스트 엑스버번)은 온라인·매장 모두 품절</b>이었고, 대신 No.1 디스틸러스 리저브·포트 솔리스트가 남아 있어요. 오늘은 19:00 마감이라 살 것만 정해 가요.</p>
       </div>
     </article>
 
@@ -1279,8 +1282,9 @@
           <label class="check"><input type="checkbox" data-key="jeju-hair"><span class="ctext">스냅 헤어·메이크업·의상 정하기<small>제휴 헤메샵 vs 직접 준비</small></span></label>
           <label class="check"><input type="checkbox" data-key="jeju-dutyfree"><span class="ctext">카발란 12월 프로모션 확인<small>12/2 이후 온라인면세점 재고·쿠폰</small></span></label>
           <label class="check"><input type="checkbox" data-key="jeju-license"><span class="ctext">실물 운전면허증 챙기기<small>렌터카 인수 · 모바일 신분증은 공식 앱 화면만</small></span></label>
-          <label class="check"><input type="checkbox" data-key="jeju-checkin"><span class="ctext">ZE261 모바일 체크인<small>13:15 출발(45분 지연) · 위탁 11:00 오픈</small></span></label>
-          <label class="check"><input type="checkbox" data-key="jeju-rain"><span class="ctext">12/5 비·바람 대비 우산·편한 신발<small>이슬비 31~43% · 강풍 39~42km/h</small></span></label>
+          <label class="check"><input type="checkbox" data-key="jeju-ze220"><span class="ctext">ZE220 모바일 체크인<small>12/6 18:35 출발 · 체크인 18:00·위탁 마감 18:05</small></span></label>
+          <label class="check"><input type="checkbox" data-key="jeju-checkout"><span class="ctext">마레보비치 13:00 체크아웃<small>12:00 출발 · 짐 미리 차에</small></span></label>
+          <label class="check"><input type="checkbox" data-key="jeju-rain"><span class="ctext">스냅 대비 방수 아우터·편한 신발<small>이슬비 52~54% · 바람 33~34km/h</small></span></label>
         </div>
       </div>
     </article>
@@ -1300,8 +1304,8 @@
       <button class="card-head" type="button" aria-expanded="false">
         <span class="ico" aria-hidden="true">📊</span>
         <span class="headtext">
-          <span class="card-title">전체 현황 (12/3 18:00 기준)</span>
-          <span class="card-sub">12/3 10·14·18시 확인 — 변동 없음 · 20/20 만석 유지</span>
+          <span class="card-title">전체 현황 (12/4 18:00 기준)</span>
+          <span class="card-sub">12/4 10·14·18시 확인 — 변동 없음 · 20/20 만석 유지</span>
         </span>
         <span class="chev" aria-hidden="true">▾</span>
       </button>
@@ -1323,7 +1327,7 @@
         </div>
         <dl class="kv">
           <dt>심사 한도</dt><dd><b>20/20</b> — 자리가 비어야 승인 요청 가능</dd>
-          <dt>12/3 3회</dt><dd>10·14·18시 확인 — 승인·거부 변동 없음, 20/20 만석 유지</dd>
+          <dt>12/4 3회</dt><dd>10·14·18시 확인 — 승인·거부 변동 없음, 20/20 만석 유지</dd>
           <dt>12/2 10시</dt><dd>승인 3 (12월 달력·위클리 플래너·카운트다운) → 누적 42 · 빈 자리에 인기 배경 3종 요청</dd>
           <dt>12/2 14시</dt><dd>12월 배치 15건 심사 → <b>승인 5 · 거부 10</b>(누끼 불완전·일부 잘림) → 누적 47</dd>
           <dt>거부</dt><dd>13건 (11/18 3건 + 12/2 10건) — 재제출 불가라 보완본을 새로 올렸어요</dd>
@@ -1400,7 +1404,7 @@
       <div class="sico" aria-hidden="true">📝</div>
       <div>
         <h2>네이버 블로그 &amp; 공공기관 설문</h2>
-        <p>임시저장 0편 · 설문 누적 103건 (당첨 0)</p>
+        <p>임시저장 0편 · 설문 누적 111건 (당첨 0)</p>
       </div>
     </div>
 
@@ -1463,19 +1467,20 @@
       <button class="card-head" type="button" aria-expanded="false">
         <span class="ico" aria-hidden="true">☕</span>
         <span class="headtext">
-          <span class="card-title">설문 응모 103건 현황</span>
-          <span class="card-sub">12/3 4건 추가 · 7회차까지 당첨 0 · 오늘 15:00 확인</span>
+          <span class="card-title">설문 응모 111건 현황</span>
+          <span class="card-sub">12/4 8건 추가 · 7회차까지 당첨 0 · 다음 발표 12/7 15:00</span>
         </span>
         <span class="chev" aria-hidden="true">▾</span>
       </button>
       <div class="card-body">
         <div class="mini">
-          <div><b>103</b><span>누적 응모</span></div>
+          <div><b>111</b><span>누적 응모</span></div>
           <div><b>7</b><span>확인 완료</span></div>
           <div><b>0</b><span>당첨</span></div>
         </div>
+        <p><b>12/4 응모한 8건(#104~#111)</b> — 12/4 오후 응모분이에요. 세부 기관·회차는 기록으로 남겨뒀습니다.</p>
         <p><b>12/3 응모한 4건(#100~#103)</b> — 방송통계포털 12월 OX 퀴즈, 청정하남 12월 독자참여(퀴즈·한 줄·의견), 2026 올해의 10대 과학기술뉴스 투표, 방송미디어통신위원회 정책홍보 만족도.</p>
-        <p><b>늘어난 흐름</b> — 12/1까지 89건 → 12/2 10건(#90~#99) → 12/3 4건(#100~#103) = 103건.</p>
+        <p><b>늘어난 흐름</b> — 12/1까지 89건 → 12/2 10건(#90~#99) → 12/3 4건(#100~#103) → 12/4 8건(#104~#111) = 111건.</p>
         <p><b>명단까지 확인해 미당첨으로 끝난 7건</b> — 라이브서울, 한양도성, 전남광주교육뉴스, K-water 59주년, 건보공단 OX, 비짓부산, 내 손안에 서울.</p>
         <p><b>발표·문자 대기</b> — 아직 발표 전인 건이 대부분이에요. 그중 6곳은 명단 없이 문자로만 발표돼요.</p>
         <p class="note">아직 발표 전인 건이 대부분이고, 12/1부터 12/31까지 거의 매일 확인 회차가 잡혀 있어요. 당첨되면 그 자리에서 알려드립니다.</p>
@@ -1493,8 +1498,9 @@
       </button>
       <div class="card-body">
         <dl class="kv">
-          <dt>12/3 (어제)</dt><dd>15:00 <b>7회차</b> — 명단 대조 완료 <span class="dim">(7회차까지 당첨 0)</span></dd>
-          <dt>12/4 (오늘)</dt><dd>유유기지 부평 · 국립한글박물관 · 원북원부산 · 복사골부천 · 대중문화박물관 <span class="dim">— 제주 가는 날, 15:00에 확인해서 알려드릴게요</span></dd>
+          <dt>12/3 (지난 일정)</dt><dd>15:00 <b>7회차</b> — 명단 대조 완료 <span class="dim">(7회차까지 당첨 0)</span></dd>
+          <dt>12/4 (금)</dt><dd>유유기지 부평 · 국립한글박물관 · 원북원부산 · 복사골부천 · 대중문화박물관 <span class="dim">— 제주 2일차 확인 회차</span></dd>
+          <dt>12/7 (월)</dt><dd>15:00 <b>다음 확인 회차</b> — 12/4 이후 발표분 명단 대조</dd>
           <dt>12/31</dt><dd>국민연금 웹진 3건 (17:00)</dd>
         </dl>
         <p class="note warn">휴대폰 문자로만 오는 곳 — 디지털집현전 · KTV · 화성시 · 부산시설공단 · 한국가스기술공사 · 공공디자인. 제가 문자를 볼 수 없어 로웰 님 확인이 필요해요.</p>
@@ -1612,7 +1618,7 @@
           <dt>가계부 세트</dt><dd><b>#889891</b> 2027 월급관리 가계부 3종 세트 엑셀 구글시트 · 12,000원</dd>
           <dt>가계부 단품</dt><dd><b>#889920</b> 버터 라떼 표형 · <b>#889938</b> 올리브 아이보리 보드형 · <b>#889955</b> 피치 코랄 달력형 (각 5,000원)</dd>
           <dt>결혼준비</dt><dd><b>#890016</b> 2027 결혼준비 예산 스드메 체크리스트 올인원 엑셀 · <b>9,000원</b><br>자료·템플릿 &gt; 문서 자료 · 12/3 제출</dd>
-          <dt>상태</dt><dd>5건 모두 승인 대기 — 승인되면 바로 판매가 열려요</dd>
+          <dt>상태</dt><dd>5건 모두 승인 대기 — 12/4 16:30 기준 변동 없음</dd>
         </dl>
         <p class="note">크몽 심사는 영업일 7일 안에 결과가 나와요. 매일 10:30·16:30에 확인해서 승인·반려가 나오면 바로 알려드릴게요. 결혼준비 시트는 1만 원 미만 가격이 1,000원 단위로만 입력돼서 9,900원 대신 9,000원으로 올렸어요.</p>
       </div>
@@ -1673,7 +1679,7 @@
       <span class="progress-pill">체크리스트 <b id="totalCount">0/10</b> 완료</span>
     </div>
     <p class="fine">
-      <b>기준</b> 2026년 12월 4일 (금) 08:00 KST · 세렌이 챙기고 있는 내용을 모아 정리했어요. 그 뒤에 바뀐 일정·수치는 다음 브리핑에서 알려드립니다.<br>
+      <b>기준</b> 2026년 12월 5일 (토) 07:58 KST · 세렌이 챙기고 있는 내용을 모아 정리했어요. 그 뒤에 바뀐 일정·수치는 다음 브리핑에서 알려드립니다.<br>
       <b>개인정보</b> 집 주소·전화번호·이메일·계정·결제 정보는 이 파일에 담지 않았어요. 체크 표시는 이 브라우저에만 저장되고 밖으로 나가지 않습니다.
     </p>
   </footer>
@@ -1702,6 +1708,7 @@
   /* ---------- D-day ---------- */
   var tripStart = new Date("2026-12-04T00:00:00+09:00");
   var tripDay2  = new Date("2026-12-05T00:00:00+09:00");
+  var tripDay3  = new Date("2026-12-06T00:00:00+09:00");
   var tripEnd   = new Date("2026-12-07T00:00:00+09:00");
   var now = new Date();
   var ddayEl = $("#dday");
@@ -1710,9 +1717,11 @@
       var days = Math.ceil((tripStart - now) / 86400000);
       ddayEl.innerHTML = "<b>D-" + days + "</b> 제주 여행";
     } else if (now < tripDay2) {
-      ddayEl.innerHTML = "<b>D-Day</b> 12/4~6 제주";
+      ddayEl.innerHTML = "<b>여행 1일차</b> Day 1";
+    } else if (now < tripDay3) {
+      ddayEl.innerHTML = "<b>여행 2일차</b> Day 2";
     } else if (now < tripEnd) {
-      ddayEl.innerHTML = "<b>여행 중</b> 12/4~6 제주";
+      ddayEl.innerHTML = "<b>여행 3일차</b> Day 3";
     } else {
       ddayEl.innerHTML = "<b>다녀왔어요</b> 12/4~6 제주";
     }
@@ -1856,11 +1865,11 @@
     var cheers = [
       "오늘도 잘 하고 계세요, 로웰 님 ✨",
       "물 한 잔 마실 시간이에요 💧",
-      "제주 D-Day, 설레는 마음으로 🌴",
+      "제주 2일차, 오늘 스냅도 잘 될 거예요 📸",
       "어깨 펴고 크게 숨 한 번 쉬어요 🫧",
       "작은 체크 하나도 충분히 잘하고 있어요 ✅",
       "미리캔버스 심사, 잘 될 거예요 🎨",
-      "12월 4일, 제주에서 좋은 하루 보내세요 ☀️",
+      "12월 5일, 제주에서 좋은 하루 보내세요 🌊",
       "잠깐 쉬어가도 괜찮아요, 로웰 님 🌿"
     ];
     var cheerLast = -1;
