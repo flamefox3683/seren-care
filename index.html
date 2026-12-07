@@ -633,6 +633,59 @@
     vertical-align:1px;
   }
   .maplist li span{display:block;margin:1px 0 0 23px;font-size:11px;color:var(--muted);letter-spacing:-.1px}
+
+  /* ✅ 초안 발행 완료 → 목록에서 숨김 */
+  .card.draft-pub-hidden{display:none!important}
+  .draft-pubrow{
+    display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 10px;padding:8px 11px;
+    border:1px dashed #CFEEDF;border-radius:12px;background:#FBFEFC;
+  }
+  .draft-pub{
+    display:inline-flex;align-items:center;gap:7px;min-height:32px;
+    font-size:12.5px;font-weight:800;color:var(--mint-deep);letter-spacing:-.2px;
+    cursor:pointer;user-select:none;-webkit-user-select:none;
+  }
+  .draft-pub input{border:0;display:block;margin:0;flex:0 0 auto}
+  .draft-pubbox{
+    appearance:none;-webkit-appearance:none;width:20px;height:20px;border:1.5px solid #B9E3D2;
+    border-radius:7px;background:#fff;cursor:pointer;position:relative;
+    transition:background .12s,border-color .12s;
+  }
+  .draft-pubbox:checked{background:linear-gradient(135deg,var(--mint),var(--teal));border-color:transparent}
+  .draft-pubbox:checked::after{
+    content:"✓";position:absolute;inset:0;display:grid;place-items:center;
+    color:#fff;font-size:13px;font-weight:900;line-height:1;
+  }
+  .draft-pubbox:focus-visible{outline:2.5px solid #9DE0C9;outline-offset:2px}
+  .draft-pub:active{transform:scale(.985)}
+  .draft-pubhint{font-size:11px;color:var(--muted);letter-spacing:-.1px;line-height:1.4}
+
+  /* 발행 완료한 초안 (복구) — 접어 두는 작은 영역 */
+  .draft-archive{
+    margin:14px 0 0;border:1px dashed #DCEBE4;border-radius:12px;background:#FCFEFD;overflow:hidden;
+  }
+  .draft-archive[hidden]{display:none}
+  .draft-archive>summary{
+    list-style:none;cursor:pointer;padding:9px 12px;font-size:11.5px;font-weight:700;
+    color:#8AA39A;letter-spacing:-.1px;
+  }
+  .draft-archive>summary::-webkit-details-marker{display:none}
+  .draft-archive>summary::before{content:"▸ ";color:#9DB8AE}
+  .draft-archive[open]>summary::before{content:"▾ "}
+  .draft-archive>summary b{color:var(--slate);font-weight:800}
+  .draft-archive>summary:active{background:#F6FBF9}
+  .arch-list{margin:0;padding:0 12px 10px;list-style:none}
+  .arch-list li{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:7px 0;border-top:1px dashed #EDF4F1;font-size:12px;color:var(--slate);letter-spacing:-.1px;
+  }
+  .arch-list li>span{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .arch-restore{
+    flex:0 0 auto;border:1px solid #CBEBDD;background:#fff;border-radius:9px;min-height:30px;padding:0 10px;
+    font-family:inherit;font-size:11.5px;font-weight:800;color:var(--mint-deep);cursor:pointer;
+    letter-spacing:-.2px;
+  }
+  .arch-restore:active{transform:scale(.97)}
 </style>
 </head>
 <body>
@@ -792,8 +845,8 @@
     <button class="stat" type="button" data-goto="blog" data-tab="blog">
       <span class="go">›</span>
       <span class="lbl">블로그 초안</span>
-      <span class="val">5<em>편</em></span>
-      <span class="sub">제주우대·부산밀면·바다술상·트로피컬 하이드어웨이·마레보비치호텔 초안 모두 대시보드에서 바로 복사 · 발행 대기</span>
+      <span class="val" id="draftStatVal">5<em>편</em></span>
+      <span class="sub" id="draftStatSub">제주우대·부산밀면·바다술상·트로피컬 하이드어웨이·마레보비치호텔 초안 모두 대시보드에서 바로 복사 · 발행 대기</span>
     </button>
     <button class="stat" type="button" data-goto="life" data-tab="life">
       <span class="go">›</span>
@@ -1163,10 +1216,10 @@
       <div class="sico" aria-hidden="true">📝</div>
       <div>
         <h2>네이버 블로그 &amp; 공공기관 설문</h2>
-        <p>초안 5편 — 제주우대·부산밀면·바다술상·트로피컬 하이드어웨이·마레보비치호텔 모두 아래 보관함에서 바로 복사 · 설문 누적 120건 (당첨 0)</p>
+        <p id="draftSectionSub">초안 5편 — 제주우대·부산밀면·바다술상·트로피컬 하이드어웨이·마레보비치호텔 모두 아래 보관함에서 바로 복사 · 설문 누적 120건 (당첨 0)</p>
       </div>
     </div>
-    <article class="card draftbox open" data-cat="blog" id="draft-jeju">
+    <article class="card draftbox open" data-cat="blog" id="draft-jeju" data-draft-name="제주우대 노형본점">
       <button class="card-head" type="button" aria-expanded="true">
         <span class="ico" aria-hidden="true">📝</span>
         <span class="headtext">
@@ -1176,6 +1229,13 @@
         <span class="chev" aria-hidden="true">▾</span>
       </button>
       <div class="card-body">
+        <div class="draft-pubrow">
+          <label class="draft-pub">
+            <input class="draft-pubbox" type="checkbox" data-pub aria-label="이 초안 발행 완료로 표시">
+            <span>✅ 발행 완료</span>
+          </label>
+          <span class="draft-pubhint">체크하면 목록에서 숨겨요</span>
+        </div>
         <div class="draft-meta">
           <span class="tag ok">초안 완성</span>
           <span class="tag wait">발행 대기</span>
@@ -1348,7 +1408,7 @@
     </article>
 
 
-    <article class="card draftbox" data-cat="blog" id="draft-busan">
+    <article class="card draftbox" data-cat="blog" id="draft-busan" data-draft-name="성수 부산밀면">
       <button class="card-head" type="button" aria-expanded="false">
         <span class="ico" aria-hidden="true">🍜</span>
         <span class="headtext">
@@ -1358,6 +1418,13 @@
         <span class="chev" aria-hidden="true">▾</span>
       </button>
       <div class="card-body">
+        <div class="draft-pubrow">
+          <label class="draft-pub">
+            <input class="draft-pubbox" type="checkbox" data-pub aria-label="이 초안 발행 완료로 표시">
+            <span>✅ 발행 완료</span>
+          </label>
+          <span class="draft-pubhint">체크하면 목록에서 숨겨요</span>
+        </div>
         <div class="draft-meta">
           <span class="tag ok">초안 완성</span>
           <span class="tag wait">발행 대기</span>
@@ -1484,7 +1551,7 @@
       </div>
     </article>
 
-    <article class="card draftbox" data-cat="blog" id="draft-badasulsang">
+    <article class="card draftbox" data-cat="blog" id="draft-badasulsang" data-draft-name="제주 바다술상">
       <button class="card-head" type="button" aria-expanded="false">
         <span class="ico" aria-hidden="true">🐟</span>
         <span class="headtext">
@@ -1494,6 +1561,13 @@
         <span class="chev" aria-hidden="true">▾</span>
       </button>
       <div class="card-body">
+        <div class="draft-pubrow">
+          <label class="draft-pub">
+            <input class="draft-pubbox" type="checkbox" data-pub aria-label="이 초안 발행 완료로 표시">
+            <span>✅ 발행 완료</span>
+          </label>
+          <span class="draft-pubhint">체크하면 목록에서 숨겨요</span>
+        </div>
         <div class="draft-meta">
           <span class="tag ok">초안 완성</span>
           <span class="tag wait">발행 대기</span>
@@ -1610,7 +1684,7 @@
       </div>
     </article>
 
-    <article class="card draftbox" data-cat="blog" id="draft-tropical">
+    <article class="card draftbox" data-cat="blog" id="draft-tropical" data-draft-name="트로피컬 하이드어웨이">
       <button class="card-head" type="button" aria-expanded="false">
         <span class="ico" aria-hidden="true">🌴</span>
         <span class="headtext">
@@ -1620,6 +1694,13 @@
         <span class="chev" aria-hidden="true">▾</span>
       </button>
       <div class="card-body">
+        <div class="draft-pubrow">
+          <label class="draft-pub">
+            <input class="draft-pubbox" type="checkbox" data-pub aria-label="이 초안 발행 완료로 표시">
+            <span>✅ 발행 완료</span>
+          </label>
+          <span class="draft-pubhint">체크하면 목록에서 숨겨요</span>
+        </div>
         <div class="draft-meta">
           <span class="tag ok">초안 완성</span>
           <span class="tag wait">발행 대기</span>
@@ -1745,7 +1826,7 @@
       </div>
     </article>
 
-    <article class="card draftbox" data-cat="blog" id="draft-marevo">
+    <article class="card draftbox" data-cat="blog" id="draft-marevo" data-draft-name="마레보비치호텔">
       <button class="card-head" type="button" aria-expanded="false">
         <span class="ico" aria-hidden="true">🏨</span>
         <span class="headtext">
@@ -1755,6 +1836,13 @@
         <span class="chev" aria-hidden="true">▾</span>
       </button>
       <div class="card-body">
+        <div class="draft-pubrow">
+          <label class="draft-pub">
+            <input class="draft-pubbox" type="checkbox" data-pub aria-label="이 초안 발행 완료로 표시">
+            <span>✅ 발행 완료</span>
+          </label>
+          <span class="draft-pubhint">체크하면 목록에서 숨겨요</span>
+        </div>
         <div class="draft-meta">
           <span class="tag ok">초안 완성</span>
           <span class="tag wait">발행 대기</span>
@@ -1872,6 +1960,11 @@
         </details>
       </div>
     </article>
+
+    <details class="draft-archive" id="draftArchive" hidden>
+      <summary>발행 완료한 초안 <b id="draftArchiveCount">0</b>편 (복구)</summary>
+      <ul class="arch-list" id="draftArchiveList"></ul>
+    </details>
 
     <article class="card" data-cat="blog">
       <button class="card-head" type="button" aria-expanded="false">
@@ -2265,7 +2358,7 @@
       $$(".card", sec).forEach(function(card){
         var text = (card.textContent || "").toLowerCase();
         var textOk = !q || text.indexOf(q) !== -1;
-        var show = catOk && textOk;
+        var show = catOk && textOk && !card.classList.contains("draft-pub-hidden");
         card.classList.toggle("hidden", !show);
         if (show) visibleCards++;
       });
@@ -2700,6 +2793,128 @@
       });
     }
   });
+
+  /* ---------- ✅ 블로그 초안 발행 완료 → 목록에서 숨김 ---------- */
+  (function(){
+    var PUB_KEY = "seren-care-published-drafts-v1";
+    var drafts = $$(".card.draftbox");
+    if (!drafts.length) return;
+
+    var statVal  = $("#draftStatVal");
+    var statSub  = $("#draftStatSub");
+    var secSub   = $("#draftSectionSub");
+    var arch     = $("#draftArchive");
+    var archN    = $("#draftArchiveCount");
+    var archList = $("#draftArchiveList");
+
+    function pubLoad(){
+      try {
+        var a = JSON.parse(localStorage.getItem(PUB_KEY) || "[]");
+        return Array.isArray(a) ? a.filter(function(x){ return typeof x === "string"; }) : [];
+      } catch(e){ return []; }
+    }
+    function pubSave(arr){
+      try { localStorage.setItem(PUB_KEY, JSON.stringify(arr)); } catch(e){}
+    }
+
+    var published = pubLoad();
+
+    function draftName(card){
+      var n = card.getAttribute("data-draft-name");
+      if (n) return n;
+      var t = $(".card-title", card);
+      t = t ? t.textContent.replace(/\s+/g, " ").trim() : "";
+      return t.replace(/^블로그\s*초안\s*보관함\s*[—\-–]\s*/, "") || "초안";
+    }
+
+    /* 카드마다 키(id)와 발행 완료 체크줄을 갖춘다 — 나중에 추가되는 .draftbox도 그대로 동작 */
+    drafts.forEach(function(card, i){
+      if (!card.id) card.id = "draft-auto-" + (i + 1);
+      var body = $(".card-body", card);
+      if (!body || $(".draft-pubrow", card)) return;
+      var row = document.createElement("div");
+      row.className = "draft-pubrow";
+      row.innerHTML = '<label class="draft-pub"><input class="draft-pubbox" type="checkbox" data-pub aria-label="이 초안 발행 완료로 표시"><span>✅ 발행 완료</span></label><span class="draft-pubhint">체크하면 목록에서 숨겨요</span>';
+      body.insertBefore(row, body.firstChild);
+    });
+
+    function isPub(card){ return published.indexOf(card.id) !== -1; }
+
+    function refresh(){
+      var left = drafts.filter(function(c){ return !isPub(c); });
+      var done = drafts.filter(isPub);
+      var n = left.length, total = drafts.length;
+
+      drafts.forEach(function(c){
+        var on = isPub(c);
+        c.classList.toggle("draft-pub-hidden", on);
+        var bx = $("input[data-pub]", c);
+        if (bx) bx.checked = on;
+      });
+
+      if (statVal) statVal.innerHTML = n + "<em>편</em>";
+      if (statSub) {
+        statSub.textContent = n
+? left.map(draftName).join("·") + " 초안 모두 대시보드에서 바로 복사 · 발행 대기"
+: "모두 발행 완료! 🎉 새 초안이 생기면 다시 정리해 둘게요";
+      }
+      if (secSub) {
+        secSub.textContent = n
+? "초안 " + n + "편 — " + left.map(draftName).join("·") + " 모두 아래 보관함에서 바로 복사 · 설문 누적 120건 (당첨 0)"
+: "초안 " + total + "편 모두 발행 완료! 🎉 새 초안이 생기면 아래 보관함에 다시 정리할게요 · 설문 누적 120건 (당첨 0)";
+      }
+
+      if (archList) {
+        archList.innerHTML = "";
+        done.forEach(function(c){
+          var li = document.createElement("li");
+          var sp = document.createElement("span");
+          sp.textContent = draftName(c);
+          var bt = document.createElement("button");
+          bt.type = "button";
+          bt.className = "arch-restore";
+          bt.textContent = "↩️ 다시 목록으로";
+          bt.addEventListener("click", function(){
+            published = published.filter(function(x){ return x !== c.id; });
+            pubSave(published);
+            refresh();
+            applyFilter();
+            toast("'" + draftName(c) + "' 초안을 다시 목록에 넣었어요");
+          });
+          li.appendChild(sp);
+          li.appendChild(bt);
+          archList.appendChild(li);
+        });
+      }
+      if (arch) {
+        arch.hidden = done.length === 0;
+        if (!done.length) arch.open = false;
+      }
+      if (archN) archN.textContent = done.length;
+    }
+
+    drafts.forEach(function(card){
+      var bx = $("input[data-pub]", card);
+      if (!bx) return;
+      bx.addEventListener("change", function(){
+        var on = bx.checked;
+        if (on) {
+          if (!isPub(card)) published.push(card.id);
+        } else {
+          published = published.filter(function(x){ return x !== card.id; });
+        }
+        pubSave(published);
+        refresh();
+        applyFilter();
+        toast(on
+          ? "'" + draftName(card) + "' 발행 완료 — 목록에서 숨겼어요. 맨 아래에서 복구할 수 있어요"
+          : "'" + draftName(card) + "' 초안을 다시 목록에 넣었어요");
+      });
+    });
+
+    refresh();
+    applyFilter();
+  })();
 })();
 </script>
 </body>
