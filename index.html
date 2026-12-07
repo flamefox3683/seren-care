@@ -1488,7 +1488,7 @@
           <button class="dbtn primary" type="button" data-copy="body">📋 본문 복사</button>
           <button class="dbtn primary" type="button" data-copy="tags">🏷️ 태그 복사</button>
           <button class="dbtn" type="button" data-copy="title">📋 제목 복사</button>
-          <button class="dbtn" type="button" data-copy="quote">📋 상호·주소·영업시간 복사</button>
+          <button class="dbtn" type="button" data-copy="quote">📍 매장 정보 복사</button>
         </div>
         <div class="draft-flow">
           <span>사진 자리는 <b>[사진: 파일명]</b>으로 표시돼 있어요 — 사진 넣은 뒤 그 줄만 지우면 됩니다.</span>
@@ -1618,7 +1618,7 @@
         <span class="draft-lbl" style="margin-top:12px">태그 10개</span>
         <p class="draft-tagline" id="draftTags">제주우대노형본점, 제주우대, 제주공항근처맛집, 제주노형맛집, 노형동맛집, 제주우대갈비, 짚불양념우대갈비, 제주흑오겹살, 제주고기맛집, 제주여행맛집</p>
 
-        <p class="note mint">사진 16장(가로 700px)과 동영상 1개, 여우 엔딩 이미지는 12/5에 채팅으로 전달했고 네이버 스마트에디터 <b>임시저장</b>까지 마쳤어요. 매장 내부 사진(IMG_6392)은 다른 손님이 나오지 않게 모자이크 처리했어요. 원격 로그인이 막혀 발행 버튼만 로웰 님이 눌러주시면 됩니다.</p>
+        <p class="note mint">사진 16장(가로 700px)과 동영상 1개, 여우 엔딩 이미지는 12/5에 채팅으로 전달한 초안이에요. 매장 내부 사진(IMG_6392)은 다른 손님이 나오지 않게 모자이크 처리했어요. 네이버 원격 로그인이 막혀 있어서 발행 버튼만 로웰 님이 눌러주시면 됩니다.</p>
 
         <details class="draft-map">
           <summary>사진 배치 순서 보기 (16장 + 동영상)</summary>
@@ -1712,7 +1712,7 @@
       <div class="card-body">
         <dl class="kv">
           <dt>초안</dt><dd>제주우대 노형본점 짚불 우대갈비 후기 · 사진 16장 반영</dd>
-          <dt>상태</dt><dd>초안 완성 — 네이버 임시저장 완료 · 발행만 남음</dd>
+          <dt>상태</dt><dd>초안 완성 — 원격 로그인 차단으로 직접 발행 대기</dd>
         </dl>
         <p class="note mint">12/4 다녀온 제주우대 노형본점 후기 초안이에요. 제목·본문·태그는 맨 위 <b>블로그 초안 보관함</b>에서 그대로 복사할 수 있어요. 사진 16장과 여우+RW 워터마크 PNG는 채팅으로 전달했으니, 발행 전에 순서만 확인하고 직접 올려주세요.</p>
       </div>
@@ -2617,8 +2617,7 @@
           } else if (kind === "title") {
             flash(btn, "제목을 복사했어요 — 네이버 제목 칸에 붙여넣으세요");
           } else if (kind === "quote") {
-            flash(btn, "상호·주소·영업시간을 복사했어요");
-          } else if (kind === "body-clean") {
+            flash(btn, "상호·주소·영업시간을 복사했어요");          } else if (kind === "body-clean") {
             flash(btn, "사진 자리 표시를 뺀 본문을 복사했어요");
           } else {
             flash(btn, "본문을 복사했어요 — 사진 넣은 뒤 표시 줄만 지우세요");
